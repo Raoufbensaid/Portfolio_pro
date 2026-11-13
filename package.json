@@ -9,9 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "gsap": "^3.13.0",
-    "three": "^0.180.0",
     "vite": "^7.1.5"
-  },
-  "devDependencies": {}
+  }
 }
