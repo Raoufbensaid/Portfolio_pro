@@ -1,95 +1,59 @@
-# Design system · Carnet de terrain
+# Design system · Orbite
 
-Un carnet de terrain d'ingénieur : papier chaud, encre bleu-noir, un seul accent vermillon. La typographie porte tout. Le seul élément graphique signature est un tracé GPS, celui du parcours réel (Villetaneuse, Saint-Denis, Paris 17e, Puteaux), dessiné une fois au chargement.
+Un ciel de nuit bleu-noir. Les outils du métier (logos d'applications et de data) tournent en orbite 3D autour du nom. Le texte reste net et éditorial, posé sur des panneaux vitrés. Un seul accent vermillon, hérité de l'identité précédente.
 
 ## Principes
 
-1. Typographie d'abord. Aucune icône décorative, aucune carte flottante, aucun dégradé.
-2. Une colonne de marge pour les métadonnées (mono, petit), une colonne de texte. Comme les notes en marge d'un carnet.
-3. Le vermillon est rare : liens au survol, point de position, numéros de section. Jamais en aplat de fond.
-4. Fond clair uniquement. Pas de mode sombre automatique.
-5. Le mouvement confirme une action ou raconte le tracé. Il ne décore jamais.
+1. Le spectacle est dans le hero ; derrière le texte, la scène se calme (elle monte, recule et s'assombrit au défilement).
+2. Typographie éditoriale nette au premier plan : la 3D ne passe jamais devant le texte.
+3. Les logos racontent le profil : orbites intérieures = applications, orbite extérieure = données.
+4. Vermillon rare : point de statut, puces, nœuds clés, impulsions de données.
+5. Le mouvement confirme, révèle ou explique. Tout respecte `prefers-reduced-motion`.
 
 ## Couleurs
 
-| Token | Valeur | Usage | Contraste sur `--paper` |
-|---|---|---|---|
-| `--paper` | `#F3EFE6` | Fond de page | |
-| `--paper-2` | `#EAE5D9` | Surfaces (schémas, bouton secondaire au survol) | |
-| `--ink` | `#16202E` | Texte, titres, bouton principal | 14.3:1 |
-| `--ink-2` | `#4A5262` | Texte secondaire | 6.8:1 |
-| `--ink-3` | `#5B6272` | Métadonnées mono | ≥ 4.5:1 |
-| `--rule` | `#D6CEBD` | Filets 1px | décoratif |
-| `--accent` | `#B5361A` | Texte et liens accentués | 5.2:1 |
-| `--accent-mark` | `#D2441F` | Point GPS, puces de tracé (non textuel) | décoratif |
+| Token | Valeur | Usage |
+|---|---|---|
+| `--bg` | `#070A12` | Fond, ciel |
+| `--bg-2` | `#0B1020` | Nœuds des schémas |
+| `--surface` | `rgba(15,21,37,.62)` + flou 16px | Panneaux vitrés (études de cas) |
+| `--ink` | `#E9EDF5` | Texte, titres, bouton principal |
+| `--ink-2` | `#AEB6C7` | Texte secondaire |
+| `--ink-3` | `#8C95A8` | Métadonnées mono |
+| `--rule` | `rgba(233,237,245,.12)` | Filets |
+| `--accent` | `#FF7A50` | Texte accentué, liens au survol |
+| `--accent-mark` | `#FF5A2E` | Points lumineux, halos |
+| Nébuleuses | vermillon, bleu `#466EFF`, teal | Lueurs additives très douces |
 
 ## Typographie
 
-- Titres : **Newsreader** (serif éditoriale, optical size), 400 et 500, italique pour une seule inflexion par titre au plus.
-- Texte : **Instrument Sans**, 400, 500, 600.
-- Métadonnées : **IBM Plex Mono** 400, chiffres tabulaires, capitales espacées interdites (casse normale, petit corps).
+Inchangée : **Newsreader** (titres, nom en italique sur la 2e ligne), **Instrument Sans** (texte), **IBM Plex Mono** (métadonnées). Nom du hero : `clamp(3.25rem, 9.5vw, 8rem)`, interligne 0.92, centré.
 
-| Rôle | Taille | Interligne | Graisse |
-|---|---|---|---|
-| Display (nom) | `clamp(2.75rem, 6.5vw, 5.25rem)` | 1.0 | Newsreader 400, `letter-spacing: -0.02em` |
-| H2 | `clamp(1.875rem, 3.6vw, 2.75rem)` | 1.08 | Newsreader 400 |
-| H3 | `1.375rem` | 1.2 | Newsreader 500 |
-| Lead | `clamp(1.125rem, 1.6vw, 1.3125rem)` | 1.5 | Instrument Sans 400 |
-| Body | `1rem` (17px sur desktop) | 1.6 | Instrument Sans 400 |
-| Meta | `0.8125rem` | 1.5 | IBM Plex Mono 400 |
+## Formes
 
-Longueur de ligne : 62 caractères max pour le texte courant.
+- Panneaux : rayon 14px, filet 1px, halo vermillon qui suit le curseur (souris uniquement).
+- Boutons : pilules 48px. Principal encre claire ; secondaire vitré.
+- Schémas : fond quadrillé, nœuds 8px de rayon, nœuds clés cerclés de vermillon.
 
-## Espacements
+## Scène 3D (`src/space.js`, three.js + simple-icons)
 
-Échelle en rem : 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 10.
-- Entre sections : `clamp(5rem, 11vw, 9rem)`.
-- Gouttière de page : 20px mobile, 32px tablette, 48px desktop. Largeur max du contenu : 1120px.
-- Grille desktop : colonne marge 200px + colonne principale, écart 48px. Sous 860px : une seule colonne, la marge passe au-dessus.
-
-## Rayons, bordures
-
-- Rayons : 0 pour la structure, 6px pour boutons et schémas, 999px réservé au point GPS.
-- Bordures : filets 1px `--rule`. Aucune ombre portée, sauf l'anneau de focus.
-
-## Composants
-
-- **En-tête** : nom à gauche, trois liens à droite. Filet bas qui apparaît après 8px de défilement.
-- **Bouton principal** : fond `--ink`, texte `--paper`, 44px de haut, rayon 6px.
-- **Bouton secondaire** : filet `--ink` 1px, fond transparent, `--paper-2` au survol.
-- **Lien texte** : souligné 1px dessiné de gauche à droite au survol, couleur `--accent`.
-- **Fiche d'étude de cas** : marge mono (rôle, type, stack, dépôt) + corps (problème, construit, décisions, résultat) + schéma d'architecture en HTML.
-- **Schéma** : nœuds texte à filet 1px, connecteurs fins, aucun pictogramme.
-- **Ligne de parcours** : dates mono | organisation et rôle | une ligne de description.
-- **Copier l'e-mail** : bouton texte qui passe de « Copier » à « Copié » avec une coche, 2 s.
+- 3 couches d'étoiles (1 740 points desktop, 800 mobile), rotation lente et parallaxe souris.
+- 3 nébuleuses en sprites additifs, lueur centrale derrière le nom.
+- 3 orbites inclinées, 18 logos desktop / 12 mobile, profondeur lisible (taille et opacité selon z).
+- Écran portrait : orbites resserrées et remontées au-dessus du nom.
+- Chargée après la page (import dynamique, idle) ; fond CSS de secours sans WebGL ; pause quand l'onglet est caché ; une seule image fixe en mouvement réduit.
 
 ## Mouvement
 
-| Token | Valeur |
-|---|---|
-| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` |
-| `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` |
-| `--dur-press` | `120ms` |
-| `--dur-hover` | `180ms` |
-| `--dur-enter` | `560ms` |
-
-- Entrée du hero : une seule fois, trois éléments décalés de 70ms, `opacity` + `translateY(8px)`, `--ease-out`.
-- Tracé GPS : `stroke-dashoffset` en 1600ms `--ease-in-out` (exception assumée : animation explicative), puis apparition des points d'étape.
-- Pression : `scale(0.97)` sur `:active`, 120ms.
-- Survol : uniquement sur `(hover: hover) and (pointer: fine)`.
-- Aucune apparition au scroll, aucun parallax, aucun tilt.
-- `prefers-reduced-motion: reduce` : tout est affiché à l'état final, sans transition de position.
-
-## États interactifs
-
-- `:hover` : couleur ou soulignement, 180ms `ease`.
-- `:focus-visible` : anneau 2px `--accent`, décalage 3px, sur tous les éléments interactifs.
-- `:active` : `scale(0.97)`.
-- Désactivé : non utilisé.
+| Élément | Durée | Courbe |
+|---|---|---|
+| Entrée du hero (flou + montée, décalage 90ms) | 700ms | `--ease-out` |
+| Apparition des sections (une fois) | 800ms | `--ease-out` |
+| Nœuds des schémas en cascade | 500ms, +70ms | `--ease-out` |
+| Impulsions de données dans les liens | 2.4 à 2.8s en boucle | `--ease-in-out` |
+| Tracé GPS du parcours | 1600ms | `--ease-in-out` |
+| Pression | 120ms, `scale(0.97)` | `--ease-out` |
 
 ## Accessibilité
 
-- Contrastes AA minimum (voir tableau), cible tactile 44px.
-- Lien d'évitement « Aller au contenu ».
-- Le tracé GPS est `aria-hidden` ; son information (les lieux) existe en texte dans le parcours.
-- Langue `fr`, titres hiérarchisés sans saut, schémas lisibles en texte par les lecteurs d'écran.
+Contrastes AA (ink-3 sur fond : 6:1), focus visible vermillon, lien d'évitement, canvas `aria-hidden`, plaque sombre derrière le texte du hero, aucune animation en mouvement réduit.

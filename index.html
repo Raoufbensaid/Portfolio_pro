@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Abderraouf Bensaid · Développeur full stack orienté data</title>
-  <meta name="description" content="Abderraouf Bensaid, développeur full stack orienté data à Paris. Applications web et mobiles de bout en bout, temps réel et tableaux de bord. Études de cas : DeliverConnect, analyse des ventes e-commerce." />
+  <title>Abderraouf Bensaid · Développeur Full-Stack &amp; Data</title>
+  <meta name="description" content="Abderraouf Bensaid, développeur Full-Stack &amp; Data à Paris. Applications web et mobiles de bout en bout, temps réel et tableaux de bord. Études de cas : DeliverConnect, analyse des ventes e-commerce." />
   <link rel="canonical" href="https://raouf-bensaid.vercel.app/" />
-  <meta name="theme-color" content="#F3EFE6" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#070A12" />
+  <meta name="color-scheme" content="dark" />
   <meta property="og:type" content="profile" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:title" content="Abderraouf Bensaid · Développeur full stack orienté data" />
+  <meta property="og:title" content="Abderraouf Bensaid · Développeur Full-Stack &amp; Data" />
   <meta property="og:description" content="Applications web et mobiles de bout en bout, temps réel et données lisibles. Paris." />
   <meta property="og:url" content="https://raouf-bensaid.vercel.app/" />
   <meta name="twitter:card" content="summary" />
@@ -26,7 +26,7 @@
     "@type": "Person",
     "name": "Abderraouf Bensaid",
     "alternateName": "Raouf Bensaid",
-    "jobTitle": "Développeur full stack orienté data",
+    "jobTitle": "Développeur Full-Stack & Data",
     "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
     "url": "https://raouf-bensaid.vercel.app/",
     "sameAs": ["https://github.com/Raoufbensaid", "https://www.linkedin.com/in/raouf-bensaid/"]
@@ -34,6 +34,7 @@
   </script>
 </head>
 <body>
+  <canvas class="space" id="space" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Aller au contenu</a>
 
   <header class="top" id="top">
@@ -56,48 +57,31 @@
     <!-- Hero -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-text">
-        <p class="meta enter">Développeur full stack orienté data <span class="nowrap">· Paris</span></p>
-        <h1 id="hero-title" class="enter">Abderraouf<br />Bensaid</h1>
+        <div class="avatar enter">
+          <img src="/photo-avatar.webp" width="360" height="360" alt="Portrait d'Abderraouf Bensaid" decoding="async" fetchpriority="high" />
+        </div>
+        <p class="meta enter">Abderraouf Bensaid</p>
+        <h1 id="hero-title" class="enter">Développeur <span class="nowrap">Full-Stack</span> <em>&amp;&nbsp;Data</em></h1>
         <p class="lead enter">
           Je conçois des applications web et mobiles de bout en bout, de l'API à l'interface,
-          et je rends leurs données lisibles. Aujourd'hui chez Flying For You, sur une application
-          multiplateforme avec tracking GPS et collecte de données terrain.
+          et je rends leurs données lisibles.
         </p>
         <div class="actions enter">
-          <a class="btn btn-primary" href="#travaux">Lire les études de cas</a>
+          <a class="btn btn-primary" href="#travaux">Lire les études de cas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
           <a class="btn btn-secondary" href="/CV_BENSAID.pdf" download>CV en PDF <span class="btn-note">560 Ko</span></a>
         </div>
       </div>
-
-      <figure class="trace" aria-hidden="true">
-        <svg viewBox="150 0 420 300" role="presentation" focusable="false">
-          <defs>
-            <radialGradient id="fade-g" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
-            <mask id="fade"><rect x="150" y="0" width="420" height="300" fill="url(#fade-g)" /></mask>
-          </defs>
-          <g class="trace-grid" mask="url(#fade)">
-            <path d="M150 50H570M150 110H570M150 170H570M150 230H570M210 0V300M290 0V300M370 0V300M450 0V300M530 0V300" />
-          </g>
-          <polyline class="trace-line" pathLength="1"
-            points="410.3,40 407.8,56.5 416.4,57.1 427.2,72.2 426.1,85.8 436.7,93.5 437.7,103.5 423.2,131.2 408.1,151.4 384.9,183.7 372.4,200.4 355.2,231.9 335.6,258.2 319.3,262.8 285.9,259 274.9,261.7 248.8,260.5 230.3,265.4 202.3,260" />
-          <g class="trace-stops">
-            <g class="stop" style="--i:0"><circle cx="410.3" cy="40" r="3.5" /><text x="422" y="44">2021 Villetaneuse</text></g>
-            <g class="stop" style="--i:1"><circle cx="437.7" cy="103.5" r="3.5" /><text x="449" y="107.5" text-anchor="start">2023 Saint-Denis</text></g>
-            <g class="stop" style="--i:2"><circle cx="335.6" cy="258.2" r="3.5" /><text x="335.6" y="286" text-anchor="middle">2023 Paris 17e</text></g>
-            <g class="stop stop-now" style="--i:3"><circle class="halo" cx="202.3" cy="260" r="9" /><circle cx="202.3" cy="260" r="4.5" /><text x="202.3" y="240" text-anchor="middle">2024 Puteaux</text></g>
-          </g>
-        </svg>
-      </figure>
+      <a class="scroll-cue meta" href="#travaux" aria-hidden="true" tabindex="-1">Défiler<i></i></a>
     </section>
 
     <!-- Études de cas -->
     <section class="section wrap" id="travaux" aria-labelledby="travaux-title">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="meta"><span class="num">01</span> Travaux</p>
         <h2 id="travaux-title">Deux projets menés de bout en bout</h2>
       </div>
 
-      <article class="case" aria-labelledby="dc-title">
+      <article class="case reveal" aria-labelledby="dc-title">
         <header class="case-head">
           <h3 id="dc-title">DeliverConnect</h3>
           <p class="case-summary">Une marketplace de livraison collaborative qui met en relation des expéditeurs et des livreurs, avec suivi du trajet en direct, chat et paiement intégré.</p>
@@ -163,7 +147,7 @@
         </div>
       </article>
 
-      <article class="case" aria-labelledby="ec-title">
+      <article class="case reveal" aria-labelledby="ec-title">
         <header class="case-head">
           <h3 id="ec-title">Analyse des ventes e-commerce</h3>
           <p class="case-summary">Comprendre ce qui fait varier le chiffre d'affaires d'une boutique en ligne, et rendre la réponse consultable dans un dashboard qui se met à jour seul.</p>
@@ -221,12 +205,32 @@
 
     <!-- Parcours -->
     <section class="section wrap" id="parcours" aria-labelledby="parcours-title">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="meta"><span class="num">02</span> Parcours</p>
         <h2 id="parcours-title">Expérience et formation</h2>
       </div>
 
-      <div class="rows">
+      <figure class="trace reveal" aria-hidden="true">
+        <svg viewBox="150 0 420 300" role="presentation" focusable="false">
+          <defs>
+            <radialGradient id="fade-g" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+            <mask id="fade"><rect x="150" y="0" width="420" height="300" fill="url(#fade-g)" /></mask>
+          </defs>
+          <g class="trace-grid" mask="url(#fade)">
+            <path d="M150 50H570M150 110H570M150 170H570M150 230H570M210 0V300M290 0V300M370 0V300M450 0V300M530 0V300" />
+          </g>
+          <polyline class="trace-line" pathLength="1"
+            points="410.3,40 407.8,56.5 416.4,57.1 427.2,72.2 426.1,85.8 436.7,93.5 437.7,103.5 423.2,131.2 408.1,151.4 384.9,183.7 372.4,200.4 355.2,231.9 335.6,258.2 319.3,262.8 285.9,259 274.9,261.7 248.8,260.5 230.3,265.4 202.3,260" />
+          <g class="trace-stops">
+            <g class="stop" style="--i:0"><circle cx="410.3" cy="40" r="3.5" /><text x="422" y="44">2021 Villetaneuse</text></g>
+            <g class="stop" style="--i:1"><circle cx="437.7" cy="103.5" r="3.5" /><text x="449" y="107.5" text-anchor="start">2023 Saint-Denis</text></g>
+            <g class="stop" style="--i:2"><circle cx="335.6" cy="258.2" r="3.5" /><text x="335.6" y="286" text-anchor="middle">2023 Paris 17e</text></g>
+            <g class="stop stop-now" style="--i:3"><circle class="halo" cx="202.3" cy="260" r="9" /><circle cx="202.3" cy="260" r="4.5" /><text x="202.3" y="240" text-anchor="middle">2024 Puteaux</text></g>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="rows reveal">
         <h3 class="rows-title meta">Expérience</h3>
         <ol class="rows-list">
           <li class="row">
@@ -285,11 +289,42 @@
 
     <!-- Contact -->
     <section class="section contact wrap" id="contact" aria-labelledby="contact-title">
-      <div class="section-head">
+      <div class="finale reveal">
         <p class="meta"><span class="num">03</span> Contact</p>
-        <h2 id="contact-title">Écrivez-moi.</h2>
-      </div>
-      <div class="contact-body">
+
+        <div class="orbit">
+          <span class="orbit-ring orbit-ring-outer" aria-hidden="true"></span>
+          <span class="orbit-ring orbit-ring-inner" aria-hidden="true"></span>
+          <div class="avatar orbit-avatar"><img src="/photo-avatar.webp" width="360" height="360" alt="" loading="lazy" decoding="async" /></div>
+          <ul class="orbit-links">
+            <li style="--a: -90deg">
+              <a class="planet" href="https://www.linkedin.com/in/raouf-bensaid/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></svg>
+                <span class="planet-label">LinkedIn<span class="sr-only"> (nouvel onglet)</span></span>
+              </a>
+            </li>
+            <li style="--a: 0deg">
+              <a class="planet" href="https://github.com/Raoufbensaid" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                <span class="planet-label">GitHub<span class="sr-only"> (nouvel onglet)</span></span>
+              </a>
+            </li>
+            <li style="--a: 90deg">
+              <a class="planet" href="/CV_BENSAID.pdf" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3" /></svg>
+                <span class="planet-label">CV en PDF</span>
+              </a>
+            </li>
+            <li style="--a: 180deg">
+              <a class="planet" href="tel:+33656685080">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                <span class="planet-label"><span class="label-long">+33 6 56 68 50 80</span><span class="label-short" aria-hidden="true">Téléphone</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <h2 id="contact-title">Construisons quelque chose.</h2>
         <p class="lead">Une question sur un projet, un échange technique, une proposition : le plus simple est un e-mail.</p>
         <div class="mail">
           <a class="mail-link" href="mailto:bensaid.raouf00@gmail.com">bensaid.raouf00@gmail.com</a>
@@ -301,19 +336,12 @@
           </button>
           <span class="sr-only" role="status" aria-live="polite" id="copy-status"></span>
         </div>
-        <ul class="channels">
-          <li><span class="meta">Téléphone</span><a class="link" href="tel:+33656685080">+33 6 56 68 50 80</a></li>
-          <li><span class="meta">LinkedIn</span><a class="link" href="https://www.linkedin.com/in/raouf-bensaid/" target="_blank" rel="noopener">raouf-bensaid<span class="sr-only"> (nouvel onglet)</span></a></li>
-          <li><span class="meta">GitHub</span><a class="link" href="https://github.com/Raoufbensaid" target="_blank" rel="noopener">Raoufbensaid<span class="sr-only"> (nouvel onglet)</span></a></li>
-          <li><span class="meta">CV</span><a class="link" href="/CV_BENSAID.pdf" download>CV_BENSAID.pdf</a></li>
-        </ul>
       </div>
     </section>
   </main>
 
   <footer class="foot wrap">
     <p class="meta">© <span id="year">2026</span> Abderraouf Bensaid</p>
-    <p class="meta">Paris</p>
   </footer>
 
   <script type="module" src="/src/main.js"></script>
