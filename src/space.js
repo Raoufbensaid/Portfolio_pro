@@ -45,12 +45,12 @@ function logoTexture(icon) {
   g.beginPath();
   g.arc(S / 2, S / 2, S * 0.33, 0, Math.PI * 2);
   const disc = g.createLinearGradient(0, S * 0.17, 0, S * 0.83);
-  disc.addColorStop(0, '#182136');
-  disc.addColorStop(1, '#0B1020');
+  disc.addColorStop(0, '#24345E');
+  disc.addColorStop(1, '#16224A');
   g.fillStyle = disc;
   g.fill();
   g.lineWidth = 2;
-  g.strokeStyle = 'rgba(233,237,245,0.16)';
+  g.strokeStyle = 'rgba(233,237,245,0.26)';
   g.stroke();
 
   // Logo (simple-icons : viewBox 24x24)
@@ -133,9 +133,9 @@ function start() {
 
   // Nébuleuses très douces, vermillon et bleu.
   const nebulae = [
-    ['rgba(255,90,46,0.30)', [-14, 6, -40], 46],
-    ['rgba(70,110,255,0.26)', [16, -6, -46], 56],
-    ['rgba(40,180,170,0.14)', [2, 14, -60], 60],
+    ['rgba(255,90,46,0.40)', [-14, 6, -40], 50],
+    ['rgba(90,130,255,0.40)', [16, -6, -46], 62],
+    ['rgba(60,200,190,0.22)', [2, 14, -60], 66],
   ].map(([c, p, s]) => {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({
       map: glowTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -171,7 +171,7 @@ function start() {
     const pts = new THREE.EllipseCurve(0, 0, ring.r, ring.r).getPoints(160);
     const line = new THREE.LineLoop(
       new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: 0x9fb2d9, transparent: true, opacity: 0.13, depthWrite: false }),
+      new THREE.LineBasicMaterial({ color: 0x9fb2d9, transparent: true, opacity: 0.2, depthWrite: false }),
     );
     pivot.add(line);
 
@@ -202,7 +202,7 @@ function start() {
   let scrollP = 0;
   const onScroll = () => {
     scrollP = Math.min(1, scrollY / (innerHeight * 0.9));
-    root.style.setProperty('--space-dim', (1 - scrollP * 0.55).toFixed(3));
+    root.style.setProperty('--space-dim', (1 - scrollP * 0.4).toFixed(3));
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -247,7 +247,7 @@ function start() {
     for (const sp of logos) {
       sp.getWorldPosition(tmp);
       const depth = THREE.MathUtils.clamp((tmp.z + 10) / 20, 0, 1);
-      sp.material.opacity = 0.28 + depth * 0.72;
+      sp.material.opacity = 0.42 + depth * 0.58;
       const s = sp.userData.base * (0.8 + depth * 0.35);
       sp.scale.set(s, s, 1);
     }
