@@ -319,6 +319,11 @@ p { text-wrap: pretty; }
 }
 .hero h1 { max-width: 11ch; margin-top: 28px; text-shadow: 0 2px 40px rgba(14, 23, 48, 0.8); }
 .hero .lead { margin-top: 32px; text-shadow: 0 1px 24px rgba(14, 23, 48, 0.9); }
+.hero .avail {
+  margin-top: 20px; max-width: none; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.45); background: rgba(14, 23, 48, 0.55); color: #E9EDF5;
+}
+.hero .avail::before { background: #4ADE80; box-shadow: 0 0 10px 2px rgba(74, 222, 128, 0.6); }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
 
 .scroll-cue {

@@ -23,13 +23,16 @@ Développeur full stack orienté data. Il construit des applications de bout en 
 - Lu sur desktop par des recruteurs, souvent sur mobile après un message LinkedIn.
 - Lien présent dans le CV PDF (`public/CV_BENSAID.pdf`) et sur le profil GitHub.
 - Hébergé sur Vercel : https://raouf-bensaid.vercel.app
-- Le candidat est en poste : le site reste neutre, aucune mention publique de recherche d'emploi.
+- Le candidat est en poste mais affiche publiquement « Ouvert aux opportunités CDI · France » (décision du 22/11/2026).
+- Postes visés : développeur full-stack, data (analyst, engineer) et IA appliquée. Le CV unique couvre dev et data.
 
 ## Capabilities and Constraints
 
 - Site statique une page, Vite, sans framework. Français uniquement pour la V1.
 - Pas de captures de projets disponibles pour l'instant. Flying For You : texte uniquement, sans captures ni détails internes.
-- Liens de dépôts : profil GitHub en attendant les URL exactes des dépôts DeliverConnect et analyse e-commerce.
+- Liens de dépôts : DeliverConnect pointe vers son dépôt. Analyse e-commerce : dépôt privé, « Code sur demande » tant qu'il n'est pas public.
+- Flying For You : étude de cas « Automatisations IA » en texte seul (outils confirmés : Claude, Claude Code, skills, agents, MCP, scripts Python et Node.js).
+- Cloud et CI/CD confirmés par le candidat : AWS, Google Cloud, GitHub Actions (contexte des projets à préciser).
 - Ouvert : version anglaise, captures réelles, image de partage (OG).
 
 ## Brand Commitments

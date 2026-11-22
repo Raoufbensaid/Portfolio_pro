@@ -6,6 +6,7 @@
   <!--
     Source du CV. Pour régénérer le PDF (Windows, depuis le dossier Portfolio_pro) :
     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="public\CV_BENSAID.pdf" "cv\cv.html"
+    Le CV tient sur une seule page A4 : vérifier après chaque modification.
   -->
   <style>
     @page { size: A4; margin: 0; }
@@ -13,190 +14,162 @@
     html, body { margin: 0; }
     body {
       font-family: Calibri, Carlito, "Segoe UI", sans-serif;
-      font-size: 11pt;
+      font-size: 9.6pt;
       color: #374151;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .page { position: relative; width: 210mm; padding: 34pt 45pt 30pt; }
-    a { color: #0563C1; }
+    .page { position: relative; width: 210mm; height: 296mm; overflow: hidden; padding: 24pt 34pt 18pt; }
+    a { color: #0563C1; text-decoration: none; }
 
     /* En-tête */
-    .head { padding-bottom: 8pt; border-bottom: 1px solid #4472C4; width: 340pt; }
-    .name { font-size: 28pt; color: #111827; line-height: 1.1; font-weight: 400; margin: 0 0 2pt; }
-    .subtitle { font-size: 12pt; color: #1A56DB; font-style: italic; margin: 0 0 1pt; }
-    .head p { margin: 0; line-height: 1.22; }
-    .tel { color: #156082; font-weight: 700; }
-    .sc { font-variant: small-caps; color: #156082; font-weight: 700; }
-    .site { font-variant: small-caps; font-weight: 700; }
+    .head { padding-right: 104pt; min-height: 92pt; }
+    .name { font-size: 23pt; color: #111827; line-height: 1.05; font-weight: 400; margin: 0; }
+    .title { font-size: 12.5pt; color: #1A56DB; font-weight: 700; margin: 3pt 0 1pt; }
+    .tagline { margin: 0 0 5pt; color: #156082; font-weight: 700; font-size: 9.6pt; }
+    .contact { margin: 0; line-height: 1.45; color: #111827; }
+    .contact span + span::before { content: "·"; margin: 0 5pt; color: #9CA3AF; }
     .photo {
-      position: absolute; left: 409pt; top: 43pt;
-      width: 128pt; height: 128pt; border-radius: 50%; overflow: hidden;
-      border: 3pt solid #E5E7EB; box-shadow: 0 2pt 6pt rgba(0,0,0,.25);
+      position: absolute; right: 34pt; top: 22pt;
+      width: 92pt; height: 92pt; border-radius: 50%; overflow: hidden;
+      border: 2.5pt solid #E5E7EB; box-shadow: 0 2pt 5pt rgba(0,0,0,.2);
     }
     .photo img { width: 100%; height: 100%; object-fit: cover; }
 
+    .summary {
+      margin: 8pt 0 0; padding: 6pt 9pt; background: #EFF4FB; border-left: 2.5pt solid #1A56DB;
+      color: #1F2937; line-height: 1.38;
+    }
+
     /* Sections */
     h2 {
-      font-size: 13.9pt; color: #111827; font-weight: 700; text-transform: uppercase;
-      margin: 20pt 0 8pt; padding-bottom: 3pt; border-bottom: 1px solid #4472C4;
+      font-size: 11pt; color: #111827; font-weight: 700; text-transform: uppercase; letter-spacing: .02em;
+      margin: 10pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #4472C4;
     }
-    .item { margin-bottom: 8pt; break-inside: avoid; }
-    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; font-size: 12pt; line-height: 1.25; }
+    .item { margin-bottom: 5pt; break-inside: avoid; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; font-size: 10.4pt; line-height: 1.25; }
     .org { color: #111827; font-weight: 700; }
-    .proj { color: #1A1A1A; font-weight: 700; }
-    .place { color: #6B7280; }
+    .place, .date { color: #6B7280; font-size: 9.4pt; white-space: nowrap; }
     .role { color: #1A56DB; font-style: italic; }
-    .role-p { color: #2563A8; font-style: italic; }
-    .date { color: #6B7280; }
-    .date-i { color: #6B7280; font-style: italic; }
+    .stack { color: #6B7280; font-size: 8.8pt; font-style: italic; }
     .sub { margin-top: 3pt; }
 
-    ul { list-style: none; margin: 4pt 0 0; padding: 0; }
-    li { position: relative; padding-left: 18pt; line-height: 1.3; margin-bottom: 1.6pt; }
-    li::before { content: "▸"; position: absolute; left: 4pt; top: 0; color: #111827; font-size: 9pt; line-height: 14pt; }
-    .proj-list li { padding-left: 24pt; color: #555555; }
-    .proj-list li::before { left: 12pt; }
-
-    /* Formations */
-    .edu .row { font-size: 12pt; }
-    .edu .school { color: #111827; font-weight: 700; }
-    .edu .dipl, .edu .when { font-variant: small-caps; color: #156082; font-weight: 700; }
+    ul { list-style: none; margin: 2pt 0 0; padding: 0; }
+    li { position: relative; padding-left: 12pt; line-height: 1.32; margin-bottom: 1pt; }
+    li::before { content: "▸"; position: absolute; left: 1pt; top: 0; color: #1A56DB; font-size: 8pt; line-height: 12.5pt; }
+    li b { color: #111827; font-weight: 700; }
 
     /* Compétences */
-    .skills h3 { margin: 6pt 0 1pt; font-size: 11pt; font-variant: small-caps; color: #156082; font-weight: 700; text-decoration: underline; }
-    .skills p { margin: 0; color: #111827; line-height: 1.3; }
+    .skills { display: grid; grid-template-columns: 92pt 1fr; gap: 2.5pt 8pt; line-height: 1.32; }
+    .skills dt { color: #156082; font-weight: 700; font-variant: small-caps; }
+    .skills dd { margin: 0; color: #111827; }
 
-    /* Centres d'intérêt / langues */
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 16pt; padding: 0 4pt; }
-    .cols h2 { font-size: 11pt; margin: 0 0 8pt; }
-    .interests p { margin: 0 0 4pt; font-variant: small-caps; color: #156082; font-weight: 700; font-size: 10pt; }
-    .langs p { margin: 0 0 4pt; color: #111827; }
-    .langs b { color: #156082; }
+    /* Formation */
+    .edu .row { font-size: 10pt; }
+    .edu .item { margin-bottom: 3pt; }
+    .dipl { color: #111827; font-weight: 700; }
+    .school { color: #4B5563; }
 
-    .break { break-before: page; padding-top: 34pt; }
+    .foot-line { margin: 0; line-height: 1.4; }
+    .foot-line b { color: #156082; }
   </style>
 </head>
 <body>
   <div class="page">
 
     <header class="head">
-      <h1 class="name">BENSAID Abderraouf</h1>
-      <p class="subtitle">Mastère Expert IT, développement et base de données</p>
-      <p class="tel">+33 6 56 68 50 80</p>
-      <p><a href="mailto:bensaid.raouf00@gmail.com">bensaid.raouf00@gmail.com</a></p>
-      <p class="sc">Paris, France</p>
-      <p class="sc">Permis B</p>
-      <p><a href="https://github.com/Raoufbensaid">https://github.com/Raoufbensaid</a></p>
-      <p><a class="site" href="https://raouf-bensaid.vercel.app/">https://raouf-bensaid.vercel.app/</a></p>
+      <h1 class="name">Abderraouf BENSAID</h1>
+      <p class="title">Développeur Full-Stack &amp; Data · IA appliquée</p>
+      <p class="tagline">Bac+5 · 2 ans d'alternance puis CDI · Ouvert aux opportunités CDI en France</p>
+      <p class="contact">
+        <span>+33 6 56 68 50 80</span><span><a href="mailto:bensaid.raouf00@gmail.com">bensaid.raouf00@gmail.com</a></span><span>Paris</span><span>Permis B</span>
+      </p>
+      <p class="contact">
+        <span><a href="https://raouf-bensaid.vercel.app/">raouf-bensaid.vercel.app</a></span><span><a href="https://www.linkedin.com/in/raouf-bensaid/">linkedin.com/in/raouf-bensaid</a></span><span><a href="https://github.com/Raoufbensaid">github.com/Raoufbensaid</a></span>
+      </p>
     </header>
     <div class="photo"><img src="photo-cv.jpg" alt="Photo d'Abderraouf Bensaid" /></div>
+
+    <p class="summary">
+      Développeur full-stack orienté data, je conçois des applications web et mobiles de bout en bout,
+      de l'API à l'interface, et je rends leurs données exploitables (SQL, Python, tableaux de bord).
+      Chez Flying For You, j'automatise les processus de l'entreprise avec l'IA générative (Claude, agents, MCP).
+      À l'aise en Python, SQL, TypeScript et Node.js, en équipe agile.
+    </p>
 
     <h2>Expérience professionnelle</h2>
 
     <div class="item">
       <div class="row"><span class="org">Flying For You</span><span class="place">Puteaux (92)</span></div>
-      <div class="row"><span class="role">Développeur Full Stack &amp; Data – CDI</span><span class="date">Sept. 2026 - aujourd’hui</span></div>
+      <div class="row"><span class="role">Développeur Full-Stack &amp; Data · CDI</span><span class="date">Sept. 2026 à aujourd'hui</span></div>
       <ul>
-        <li>Automatisation des processus de l’entreprise par l’IA : traitement des e-mails et réponses clients, devis, briefs de mission, rapports de campagne, candidatures, avis clients, contenus SEO et contrôle de la facturation.</li>
+        <li><b>Automatisation des processus par l'IA</b> avec Claude et Claude Code (skills, agents, MCP) et des scripts Python et Node.js.</li>
+        <li>Relation client : traitement des e-mails et réponses clients, avis clients et devis.</li>
+        <li>Opérations internes : briefs de mission, rapports de campagne, candidatures, contenus SEO et contrôle de la facturation.</li>
       </ul>
-      <div class="row sub"><span class="role">Développeur Full Stack &amp; Data – Alternance</span><span class="date">2024 - Août 2026</span></div>
+      <div class="row sub"><span class="role">Développeur Full-Stack &amp; Data · Alternance</span><span class="date">2024 à août 2026</span></div>
       <ul>
-        <li>Développement full stack d’une application multiplateforme (iOS, Android et desktop)</li>
-        <li>Mise en place des fonctionnalités de tracking GPS et collecte de données terrain</li>
-        <li>Développement et maintenance des API back-end</li>
-        <li>Gestion et structuration des données via MongoDB</li>
-        <li>Travail en méthodologie agile avec suivi des tâches et documentation.</li>
+        <li><b>Application multiplateforme</b> (iOS, Android et desktop) développée en full stack : tracking GPS et collecte de données terrain.</li>
+        <li>Conception et maintenance des <b>API back-end</b> ; modélisation et structuration des données dans MongoDB.</li>
+        <li>Méthode agile : suivi des tâches et documentation technique.</li>
       </ul>
     </div>
 
     <div class="item">
-      <div class="row"><span class="org">SNCF DGA numérique e.SNCF</span><span class="place">Saint-Denis (93)</span></div>
-      <div class="row"><span class="role">Développeur Full Stack – Stage</span><span class="date-i">Avril - Août 2023</span></div>
+      <div class="row"><span class="org">SNCF, DGA numérique e.SNCF</span><span class="place">Saint-Denis (93)</span></div>
+      <div class="row"><span class="role">Développeur Full-Stack · Stage</span><span class="date">Avril à août 2023</span></div>
       <ul>
-        <li>Conception et développement du frontend de l'application en utilisant les technologies Angular et TypeScript.</li>
-        <li>Mise en œuvre d'une architecture réactive pour une expérience utilisateur optimale.</li>
-        <li>Intégration du frontend avec le backend PHP pour des fonctionnalités avancées.</li>
-        <li>Conception de la base de données PostgreSQL.</li>
-        <li>Utilisation d'Apache comme serveur web pour héberger l'application.</li>
-        <li>Intégration dans une application existante avec une vue utilisateurs.</li>
+        <li>Frontend <b>Angular et TypeScript</b> d'une application interne, intégré au backend PHP existant.</li>
+        <li>Conception de la base de données <b>PostgreSQL</b> et hébergement sur Apache.</li>
       </ul>
     </div>
 
-    <h2>Projets personnels</h2>
+    <h2>Projets</h2>
 
     <div class="item">
-      <div class="row"><span class="proj">DeliverConnect – Marketplace de livraison collaborative</span></div>
-      <div class="row"><span class="role-p">Développeur Full Stack &amp; Data – Projet personnel</span></div>
-      <ul class="proj-list">
-        <li>Architecture full stack : API REST Node.js / Express, base de données MongoDB / Mongoose, authentification JWT, paiement Stripe Connect.</li>
-        <li>Tracking GPS temps réel via Socket.io et cartographie Leaflet / OpenStreetMap (WebView Expo), stockage des traces au format GPX.</li>
-        <li>Chat en direct entre expéditeurs et livreurs (WebSocket) et notifications SMS Vonage.</li>
-        <li>Calcul de tarification kilométrique via OpenRouteService et intégration de l'API Adresse du gouvernement français pour l'autocomplétion.</li>
-        <li>Dashboard admin React / Vite / Recharts : visualisation des flux de livraisons, KPIs business et analyses de performance, déploiement backend Railway.</li>
-        <li>Application mobile Expo (React Native) publiée via EAS Build, gestion des mises à jour OTA avec EAS Update.</li>
+      <div class="row"><span class="org">DeliverConnect · Marketplace de livraison web et mobile</span><span class="stack">Node.js · Socket.io · Expo · React</span></div>
+      <ul>
+        <li>API REST Node.js / Express, MongoDB (Mongoose), authentification JWT, paiement <b>Stripe Connect</b> avec tarif au kilomètre (OpenRouteService).</li>
+        <li><b>Temps réel</b> : position du livreur et chat via Socket.io, carte Leaflet / OpenStreetMap, traces GPX, notifications SMS Vonage.</li>
+        <li>App Expo (React Native) publiée avec EAS Build et mises à jour OTA ; dashboard admin React / Recharts (KPIs) ; backend sur Railway.</li>
       </ul>
     </div>
 
-    <div class="item break">
-      <div class="row"><span class="proj">Analyse des Ventes E-commerce – Insights &amp; Performance</span></div>
-      <div class="row"><span class="role-p">Data Analyst – Projet personnel</span></div>
-      <ul class="proj-list">
-        <li>Collecte et nettoyage d'un dataset multi-tables (commandes, clients, produits, paiements / retours) via Python (Pandas, NumPy).</li>
-        <li>Modélisation relationnelle SQL et requêtes analytiques avancées pour identifier l'évolution du CA, les top produits et la répartition régionale des ventes.</li>
-        <li>Segmentation client, analyse du panier moyen, du taux de retour et de l'impact des promotions, prévision simple des ventes par régression.</li>
-        <li>API FastAPI exposant les KPIs calculés (CA mensuel, top produits, alertes anomalies), consommée par le dashboard Power BI pour un rafraîchissement automatisé.</li>
-        <li>Dashboard interactif Power BI : filtres dynamiques par période, catégorie et région, synthèse de recommandations business.</li>
+    <div class="item">
+      <div class="row"><span class="org">Analyse des ventes e-commerce · Data</span><span class="stack">Python · SQL · FastAPI · Power BI</span></div>
+      <ul>
+        <li>Nettoyage et jointure d'un dataset de 5 tables (commandes, clients, produits, paiements, retours) avec <b>Pandas et NumPy</b>.</li>
+        <li>Modèle relationnel et requêtes <b>SQL</b> : évolution du CA, top produits, segmentation client, panier moyen, taux de retour, prévision par régression.</li>
+        <li><b>API FastAPI</b> exposant les KPIs et des alertes d'anomalies, consommée par un <b>dashboard Power BI</b> rafraîchi automatiquement.</li>
       </ul>
     </div>
 
-    <h2>Formations</h2>
+    <h2>Compétences</h2>
+    <dl class="skills">
+      <dt>Langages</dt><dd>Python · SQL · TypeScript · JavaScript</dd>
+      <dt>Web &amp; mobile</dt><dd>React · Next.js · Angular · Vue.js · Node.js / Express · FastAPI · Django · Expo (React Native) · API REST · WebSocket</dd>
+      <dt>Data</dt><dd>Pandas · NumPy · PostgreSQL · MongoDB · modélisation de données · Power BI · Tableau · Excel</dd>
+      <dt>IA générative</dt><dd>Claude · Claude Code · agents et skills · MCP · automatisation de processus métier</dd>
+      <dt>Cloud &amp; DevOps</dt><dd>AWS · Google Cloud · Docker · CI/CD GitHub Actions · Git · Railway · EAS Build</dd>
+      <dt>Méthodes</dt><dd>Agile / Scrum · documentation technique · reporting et datavisualisation</dd>
+    </dl>
+
+    <h2>Formation</h2>
     <div class="edu">
       <div class="item">
-        <div class="row"><span class="school">IRIS École supérieure d'informatique</span><span class="place">Paris 17éme</span></div>
-        <div class="row"><span class="dipl">Mastere Expert IT – Developpement &amp; Big Data (Bac+5) – Alternance</span><span class="when">Sept. 2024 – Juil. 2026</span></div>
+        <div class="row"><span><span class="dipl">Mastère Expert IT, Développement &amp; Big Data (Bac+5)</span> <span class="school">· IRIS, Paris · alternance</span></span><span class="date">2024 à 2026</span></div>
       </div>
       <div class="item">
-        <div class="row"><span class="school">IRIS École supérieure d'informatique</span><span class="place">Paris 17éme</span></div>
-        <div class="row"><span class="dipl">Concepteur de Solutions Digitales (Bac+3)</span><span class="when">Sept. 2023 – Juil. 2024</span></div>
+        <div class="row"><span><span class="dipl">Concepteur de solutions digitales (Bac+3)</span> <span class="school">· IRIS, Paris</span></span><span class="date">2023 à 2024</span></div>
       </div>
       <div class="item">
-        <div class="row"><span class="school">IUT de Villetaneuse</span><span class="place">Paris 13 Villetaneuse</span></div>
-        <div class="row"><span class="dipl">DUT Informatique</span><span class="when">Sept. 2021 – Juin 2023</span></div>
+        <div class="row"><span><span class="dipl">DUT Informatique (Bac+2)</span> <span class="school">· IUT de Villetaneuse, Université Paris 13</span></span><span class="date">2021 à 2023</span></div>
       </div>
     </div>
 
-    <h2 style="font-size:12pt;margin-top:10pt">Compétences</h2>
-    <div class="skills">
-      <h3>Data &amp; Analyse :</h3>
-      <p>Python (Pandas, NumPy) · SQL / SQLDeveloper · PostgreSQL · MongoDB · Power BI · Tableau · Excel</p>
-      <h3>Developpement Web / Mobile :</h3>
-      <p>React · Next.js · Vue.js · Angular · TypeScript · Node.js · Express · Django · FastAPI · REST API · Expo (React Native)</p>
-      <h3>DevOps &amp; Outils :</h3>
-      <p>Docker · Git · GitHub · EAS Build / Update · Railway · Cloudinary · Stripe Connect</p>
-      <h3>Methodes :</h3>
-      <p>Agile / Scrum · Modélisation BDD · Backtesting · Automatisation RPA · Reporting &amp; Datavisualisation · WebSocket / Temps réel</p>
-    </div>
-
-    <div class="cols">
-      <div class="interests">
-        <h2>Centres d'intérêt</h2>
-        <p>Musculation / Judo</p>
-        <p>Football / sports collectifs</p>
-        <p>Course a pied</p>
-        <p>Voyages</p>
-        <p>Lecture</p>
-        <p>Jeux d'echecs</p>
-        <p>Podcast tech</p>
-      </div>
-      <div class="langs">
-        <h2>Langue</h2>
-        <p>Français <b>C2</b></p>
-        <p>Anglais <b>B2</b></p>
-        <p>Arabe <b>C2</b></p>
-        <p>Kabyle <b>C2</b></p>
-      </div>
-    </div>
+    <h2>Langues et centres d'intérêt</h2>
+    <p class="foot-line"><b>Langues :</b> français, arabe et kabyle (C2) · anglais (B2)</p>
+    <p class="foot-line"><b>Centres d'intérêt :</b> judo, course à pied, échecs, podcasts tech</p>
 
   </div>
 </body>
