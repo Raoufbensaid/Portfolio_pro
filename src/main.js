@@ -61,7 +61,9 @@ gsap.fromTo(canvas, { autoAlpha: 1 }, {
   scrollTrigger: { trigger: stage, start: 'bottom bottom', end: () => `+=${innerHeight * 0.4}`, scrub: true },
 });
 ScrollTrigger.create({
-  trigger: stage, start: 'top top', end: () => `bottom+=${innerHeight * 0.4} bottom`,
+  // Départ « top bottom » : tout en haut de la page, la scène reste active. Avec « top top »,
+  // revenir pile en haut la mettait en pause avant que les blocs aient fini de se ranger.
+  trigger: stage, start: 'top bottom', end: () => `bottom+=${innerHeight * 0.4} bottom`,
   onToggle: (self) => { stageOn = self.isActive; if (iso) iso.setActive(stageOn); },
 });
 
