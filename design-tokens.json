@@ -1,0 +1,97 @@
+{
+  "name": "Abderraouf Bensaid",
+  "version": 1,
+  "meta": { "source": "Portfolio_pro/src/styles.css et src/iso/scene.js" },
+  "color": {
+    "themes": [{ "id": "light", "name": "Clair" }],
+    "tokens": [
+      { "name": "paper", "value": "#EEF0F4", "usage": "Fond de page, porcelaine. Toujours clair : le site n'a pas de thème sombre." },
+      { "name": "face", "value": "#FFFFFF", "usage": "Face d'une touche blanche : cartes, boutons clairs, éléments du tableau." },
+      { "name": "edge", "value": "#D9DDE6", "usage": "Tranche sous une touche blanche (6 px sous la face)." },
+      { "name": "ink", "value": "#161922", "usage": "Texte principal et titres, sur paper ou face (15,4:1)." },
+      { "name": "ink-2", "value": "#4B5263", "usage": "Texte secondaire, chapeaux, descriptions (6,9:1 sur paper)." },
+      { "name": "ink-3", "value": "#6E7586", "usage": "Métadonnées et seconde ligne des titres. 4,0:1 sur paper : sous AA pour du texte courant, réservé aux tailles ≥ 13 px en 500 ou aux grands titres." },
+      { "name": "line", "value": "rgba(22, 25, 34, 0.10)", "usage": "Filet fin, contour 1 px des touches." },
+      { "name": "line-2", "value": "rgba(22, 25, 34, 0.18)", "usage": "Filet appuyé, séparateurs." },
+      { "name": "clay", "value": "#FFB59C", "usage": "Argile : couleur d'identité chaude. Blocs, sélection de texte, logo (chevrons)." },
+      { "name": "clay-edge", "value": "#EE9478", "usage": "Tranche d'un bloc argile, filet coloré des repères." },
+      { "name": "clay-ink", "value": "#A63A12", "usage": "Texte d'accent chaud : kickers, liens au survol, étape active (5,7:1 sur paper)." },
+      { "name": "peri", "value": "#B4C3FF", "usage": "Pervenche : couleur d'identité froide. Blocs Web, halo du fond en haut à droite." },
+      { "name": "peri-edge", "value": "#8EA2F0", "usage": "Tranche d'un bloc pervenche." },
+      { "name": "peri-ink", "value": "#2F47C4", "usage": "Texte sur pervenche et anneau de focus. 4,3:1 sur peri : juste sous AA, à garder en 500 et ≥ 15 px." },
+      { "name": "slate", "value": "#2A2F3D", "usage": "Ardoise : bouton principal, marque, blocs Langages. Texte blanc dessus (13,4:1)." },
+      { "name": "slate-edge", "value": "#141822", "usage": "Tranche d'un bloc ardoise." },
+      { "name": "ember", "value": "#FF7A50", "usage": "Braise : cœur lumineux de la scène 3D, liaisons, favicon. Jamais en texte sur fond clair (2,3:1)." },
+      { "name": "ember-chip", "value": "#FF8A5C", "usage": "Pastille Analyse du deuxième écran." },
+      { "name": "ember-edge", "value": "#D9603A", "usage": "Tranche de la pastille Analyse." },
+      { "name": "mint", "value": "#BDEBDC", "usage": "Famille Données du tableau des outils." },
+      { "name": "mint-ink", "value": "#0B6B52", "usage": "Texte sur mint (5:1)." },
+      { "name": "mint-edge", "value": "#86D3BA", "usage": "Tranche d'une touche mint." },
+      { "name": "honey", "value": "#FFE3A3", "usage": "Famille IA et automatisation du tableau des outils." },
+      { "name": "honey-ink", "value": "#7A5200", "usage": "Texte sur honey (5,5:1)." },
+      { "name": "honey-edge", "value": "#F2C766", "usage": "Tranche d'une touche honey." },
+      { "name": "ok-bg", "value": "#DDF5E6", "usage": "Fond de la pastille de disponibilité." },
+      { "name": "ok-ink", "value": "#155C33", "usage": "Texte de la pastille de disponibilité (7:1 sur ok-bg)." },
+      { "name": "ok-edge", "value": "#B5E3C6", "usage": "Tranche de la pastille de disponibilité." },
+      { "name": "ok-dot", "value": "#22A355", "usage": "Point de statut En ligne / Disponible." }
+    ]
+  },
+  "type": {
+    "fonts": [
+      { "family": "Space Grotesk", "file": "fonts/space-grotesk-300.ttf", "weight": "300" },
+      { "family": "Space Grotesk", "file": "fonts/space-grotesk-400.ttf", "weight": "400" },
+      { "family": "Space Grotesk", "file": "fonts/space-grotesk-500.ttf", "weight": "500" },
+      { "family": "Space Grotesk", "file": "fonts/space-grotesk-600.ttf", "weight": "600" }
+    ],
+    "families": { "sans": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", sans-serif" },
+    "groups": [
+      { "name": "Titres", "family": "sans", "styles": [
+        { "name": "display", "fontSize": "6.8rem", "lineHeight": 0.96, "fontWeight": 300, "letterSpacing": "-0.045em", "sample": "Développeur", "usage": "Titre d'accueil, une ligne par mot-clé. Fluide : clamp(3rem, 7.2vw, 6.8rem). Seconde ligne en ink-3." },
+        { "name": "display-2", "fontSize": "5rem", "lineHeight": 0.96, "fontWeight": 300, "letterSpacing": "-0.045em", "sample": "Un socle, toutes les couches", "usage": "Titres des plans 2 et 3 de l'ouverture. clamp(2.5rem, 5.2vw, 5rem)." },
+        { "name": "h2", "fontSize": "3.8rem", "lineHeight": 1.02, "fontWeight": 300, "letterSpacing": "-0.035em", "sample": "Quatre réalisations menées de bout en bout", "usage": "Titre de section. clamp(2.2rem, 4.6vw, 3.8rem), 13 em de large au plus." },
+        { "name": "case-title", "fontSize": "3rem", "lineHeight": 1, "fontWeight": 300, "letterSpacing": "-0.04em", "sample": "Ra Pilot", "usage": "Nom d'un projet dans une étude de cas. clamp(2rem, 3.6vw, 3rem)." },
+        { "name": "h3", "fontSize": "2.4rem", "lineHeight": 1.08, "fontWeight": 400, "letterSpacing": "-0.025em", "sample": "Un écosystème plutôt qu'une app", "usage": "Sous-titre. clamp(1.75rem, 3vw, 2.4rem)." }
+      ]},
+      { "name": "Texte", "family": "sans", "styles": [
+        { "name": "lead", "fontSize": "1.25rem", "lineHeight": 1.55, "fontWeight": 400, "sample": "Je conçois et développe des SaaS, des logiciels et des applications web et mobiles.", "usage": "Chapeau sous un titre, ink-2, 34 em de large au plus." },
+        { "name": "body", "fontSize": "1rem", "lineHeight": 1.6, "fontWeight": 400, "sample": "Porteur du projet, concepteur produit et chef de projet.", "usage": "Texte courant." },
+        { "name": "h4", "fontSize": "1rem", "lineHeight": 1.4, "fontWeight": 500, "sample": "Concevoir, cadrer, valider", "usage": "Titre d'étape ou de carte." },
+        { "name": "button", "fontSize": "0.9375rem", "lineHeight": 1, "fontWeight": 500, "sample": "CV en PDF", "usage": "Libellé de bouton." },
+        { "name": "kicker", "fontSize": "0.8125rem", "lineHeight": 1.4, "fontWeight": 500, "sample": "01 · Vision", "usage": "Surtitre d'étape, clay-ink." },
+        { "name": "meta", "fontSize": "0.8125rem", "lineHeight": 1.5, "fontWeight": 500, "sample": "Sept. 2026 à aujourd'hui", "usage": "Dates, compteurs, ink-3, chiffres tabulaires." },
+        { "name": "tile-number", "fontSize": "0.68rem", "lineHeight": 1, "fontWeight": 500, "sample": "09", "usage": "Numéro d'un élément du tableau des outils." }
+      ]}
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      { "name": "gutter-s", "value": "20px", "usage": "Marge latérale sous 640 px." },
+      { "name": "gutter-m", "value": "32px", "usage": "Marge latérale de 640 à 1099 px." },
+      { "name": "gutter-l", "value": "56px", "usage": "Marge latérale à partir de 1100 px." },
+      { "name": "header-h", "value": "64px", "usage": "Hauteur de l'en-tête fixe." },
+      { "name": "container", "value": "1180px", "usage": "Largeur maximale du contenu, hors marges." },
+      { "name": "section", "value": "10rem", "usage": "Espace entre sections, fluide : clamp(6rem, 13vw, 10rem)." },
+      { "name": "gap-tile", "value": "10px", "usage": "Écart entre éléments du tableau des outils." },
+      { "name": "gap-list", "value": "12px", "usage": "Écart entre lignes d'une liste de cartes (crafts)." },
+      { "name": "gap-step", "value": "22px", "usage": "Écart entre étapes d'une étude de cas." }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      { "name": "radius", "value": "20px", "usage": "Cartes, études de cas, panneaux." },
+      { "name": "radius-s", "value": "14px", "usage": "Boutons, éléments du tableau, lignes de liste." },
+      { "name": "radius-xs", "value": "9px", "usage": "Marque (carré du logo, 32 px)." },
+      { "name": "radius-chip", "value": "6px", "usage": "Pastille-cube de 22 px." },
+      { "name": "radius-pill", "value": "999px", "usage": "Pastille de disponibilité, onglets de famille." }
+    ]
+  },
+  "shadow": {
+    "note": "Le modèle de la touche : un liseré clair en haut, une tranche pleine dessous, puis une ombre portée diffuse. Au clic, la touche descend de 4 px et la tranche s'écrase.",
+    "tokens": [
+      { "name": "block", "value": "0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 6px 0 -1px #D9DDE6, 0 22px 40px -22px rgba(22, 25, 34, 0.35)", "usage": "Carte ou panneau blanc." },
+      { "name": "block-low", "value": "0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 3px 0 -1px #D9DDE6, 0 10px 18px -12px rgba(22, 25, 34, 0.3)", "usage": "Bouton clair, ligne de liste." },
+      { "name": "block-primary", "value": "0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 5px 0 0 #141822, 0 18px 30px -16px rgba(22, 25, 34, 0.6)", "usage": "Bouton principal ardoise." },
+      { "name": "block-pressed", "value": "0 1px 0 0 #D9DDE6, 0 0 0 1px rgba(22, 25, 34, 0.10)", "usage": "Bouton clair enfoncé." }
+    ]
+  }
+}
