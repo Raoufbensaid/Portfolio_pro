@@ -44,9 +44,9 @@
     /* Sections */
     h2 {
       font-size: 11pt; color: #111827; font-weight: 700; text-transform: uppercase; letter-spacing: .02em;
-      margin: 10pt 0 4pt; padding-bottom: 2pt; border-bottom: 1px solid #4472C4;
+      margin: 8pt 0 3.5pt; padding-bottom: 2pt; border-bottom: 1px solid #4472C4;
     }
-    .item { margin-bottom: 5pt; break-inside: avoid; }
+    .item { margin-bottom: 4pt; break-inside: avoid; }
     .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; font-size: 10.4pt; line-height: 1.25; }
     .org { color: #111827; font-weight: 700; }
     .place, .date { color: #6B7280; font-size: 9.4pt; white-space: nowrap; }
@@ -79,8 +79,8 @@
 
     <header class="head">
       <h1 class="name">Abderraouf BENSAID</h1>
-      <p class="title">Développeur Full-Stack &amp; Data · IA appliquée</p>
-      <p class="tagline">Bac+5 · 2 ans d'alternance puis CDI · Ouvert aux opportunités CDI en France</p>
+      <p class="title">Développeur Full-Stack &amp; Data</p>
+      <p class="tagline">Ouvert aux opportunités CDI</p>
       <p class="contact">
         <span>+33 6 56 68 50 80</span><span><a href="mailto:bensaid.raouf00@gmail.com">bensaid.raouf00@gmail.com</a></span><span>Paris</span><span>Permis B</span>
       </p>
@@ -91,10 +91,8 @@
     <div class="photo"><img src="photo-cv.jpg" alt="Photo d'Abderraouf Bensaid" /></div>
 
     <p class="summary">
-      Développeur full-stack orienté data, je conçois des applications web et mobiles de bout en bout,
-      de l'API à l'interface, et je rends leurs données exploitables (SQL, Python, tableaux de bord).
-      Chez Flying For You, j'automatise les processus de l'entreprise avec l'IA générative (Claude, agents, MCP).
-      À l'aise en Python, SQL, TypeScript et Node.js, en équipe agile.
+      Développeur full-stack orienté data, je conçois des applications web et mobiles de bout en bout
+      et je rends leurs données exploitables. À l'aise en Python, SQL, TypeScript et Node.js, en équipe agile.
     </p>
 
     <h2>Expérience professionnelle</h2>
@@ -103,7 +101,7 @@
       <div class="row"><span class="org">Flying For You</span><span class="place">Puteaux (92)</span></div>
       <div class="row"><span class="role">Développeur Full-Stack &amp; Data · CDI</span><span class="date">Sept. 2026 à aujourd'hui</span></div>
       <ul>
-        <li><b>Automatisation des processus par l'IA</b> avec Claude et Claude Code (skills, agents, MCP) et des scripts Python et Node.js.</li>
+        <li><b>Automatisation des processus métier</b> : agents, MCP et scripts Python et Node.js.</li>
         <li>Relation client : traitement des e-mails et réponses clients, avis clients et devis.</li>
         <li>Opérations internes : briefs de mission, rapports de campagne, candidatures, contenus SEO et contrôle de la facturation.</li>
       </ul>
@@ -127,30 +125,38 @@
     <h2>Projets</h2>
 
     <div class="item">
+      <div class="row"><span class="org">Ra Pilot · Écosystème SaaS, Ra Budget en ligne</span><span class="stack">TypeScript · Expo · Supabase · PostgreSQL</span></div>
+      <ul>
+        <li><b>Conception et pilotage</b> du produit : compte unique, apps indépendantes, budget 0 €.</li>
+        <li>Ra Budget (web, iOS, Android) : saisie en langage naturel, OCR sur l'appareil, dépenses partagées.</li>
+        <li><b>Analyse des données</b> : dépenses par catégorie, comparaison au mois précédent, budget et tendance sur six mois.</li>
+        <li>Monorepo pnpm / Turborepo, PostgreSQL avec <b>Row Level Security</b>, migration sans perte, tests SQL.</li>
+      </ul>
+    </div>
+
+    <div class="item">
       <div class="row"><span class="org">DeliverConnect · Marketplace de livraison web et mobile</span><span class="stack">Node.js · Socket.io · Expo · React</span></div>
       <ul>
-        <li>API REST Node.js / Express, MongoDB (Mongoose), authentification JWT, paiement <b>Stripe Connect</b> avec tarif au kilomètre (OpenRouteService).</li>
-        <li><b>Temps réel</b> : position du livreur et chat via Socket.io, carte Leaflet / OpenStreetMap, traces GPX, notifications SMS Vonage.</li>
-        <li>App Expo (React Native) publiée avec EAS Build et mises à jour OTA ; dashboard admin React / Recharts (KPIs) ; backend sur Railway.</li>
+        <li>API REST Node.js / Express, MongoDB, JWT, paiement <b>Stripe Connect</b> avec tarif au kilomètre.</li>
+        <li><b>Temps réel</b> Socket.io (GPS, chat), app Expo publiée avec EAS Build, dashboard admin React.</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="row"><span class="org">Analyse des ventes e-commerce · Data</span><span class="stack">Python · SQL · FastAPI · Power BI</span></div>
       <ul>
-        <li>Nettoyage et jointure d'un dataset de 5 tables (commandes, clients, produits, paiements, retours) avec <b>Pandas et NumPy</b>.</li>
-        <li>Modèle relationnel et requêtes <b>SQL</b> : évolution du CA, top produits, segmentation client, panier moyen, taux de retour, prévision par régression.</li>
-        <li><b>API FastAPI</b> exposant les KPIs et des alertes d'anomalies, consommée par un <b>dashboard Power BI</b> rafraîchi automatiquement.</li>
+        <li>5 tables jointes avec <b>Pandas</b> ; <b>SQL</b> : CA, top produits, segmentation client, taux de retour, régression.</li>
+        <li><b>API FastAPI</b> et <b>dashboard Power BI</b> rafraîchi automatiquement.</li>
       </ul>
     </div>
 
     <h2>Compétences</h2>
     <dl class="skills">
-      <dt>Langages</dt><dd>Python · SQL · TypeScript · JavaScript</dd>
+      <dt>Langages</dt><dd>Python · SQL · TypeScript · JavaScript · Java · C#</dd>
       <dt>Web &amp; mobile</dt><dd>React · Next.js · Angular · Vue.js · Node.js / Express · FastAPI · Django · Expo (React Native) · API REST · WebSocket</dd>
       <dt>Data</dt><dd>Pandas · NumPy · PostgreSQL · MongoDB · modélisation de données · Power BI · Tableau · Excel</dd>
-      <dt>IA générative</dt><dd>Claude · Claude Code · agents et skills · MCP · automatisation de processus métier</dd>
-      <dt>Cloud &amp; DevOps</dt><dd>AWS · Google Cloud · Docker · CI/CD GitHub Actions · Git · Railway · EAS Build</dd>
+      <dt>Automatisation</dt><dd>agents et skills · MCP · automatisation de processus métier</dd>
+      <dt>Cloud &amp; DevOps</dt><dd>AWS · Google Cloud · Docker · CI/CD GitHub Actions · Git · Railway · EAS Build · Supabase · Cloudflare Pages</dd>
       <dt>Méthodes</dt><dd>Agile / Scrum · documentation technique · reporting et datavisualisation</dd>
     </dl>
 

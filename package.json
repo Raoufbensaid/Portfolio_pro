@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "simple-icons": "^16.37.0",
-    "three": "^0.187.0",
+    "gsap": "^3.13.0",
+    "three": "^0.160.0",
     "vite": "^7.1.5"
   }
 }
