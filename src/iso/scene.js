@@ -1,259 +1,343 @@
-// Atelier isométrique : des blocs mats façon argile qui s'assemblent au défilement.
-// Plan 1 : une pile (App, API, Données) et un bloc IA. Plan 2 : les couches se
-// séparent et des paquets circulent entre elles. Plan 3 : les blocs s'effacent et de
-// petits cubes forment trois colonnes de 4, 2 et 5, les repères affichés à côté.
+// Ouverture en verre et chrome. Plan 1 : quatre modules en verre (Web, Mobile, Logiciel,
+// Analyse) tournent en orbite autour d'un socle chromé. Plan 2 : ils plongent et s'emboîtent
+// dans le socle, une onde part à chaque arrivée, des paquets circulent depuis le cœur.
+// Plan 3 : Analyse monte et ses barres sortent du verre (4, 2, 5 : les repères affichés).
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { gsap } from 'gsap';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const C = {
-  white: '#FFFFFF', clay: '#FFB59C', peri: '#B4C3FF', ink: '#2A2F3D', ember: '#FF7A50',
+const coarse = matchMedia('(pointer: coarse)').matches;
+
+// Plans de main.js : 0, 0.4 et 1. Chaque fenêtre ci-dessous est calée dessus.
+const W = {
+  dock: (i) => [0.03 + i * 0.05, 0.2 + i * 0.05], // emboîtement, module par module
+  turn: [0.2, 0.38],                                // l'ensemble pivote vers le plan 2
+  flow: [0.3, 0.4, 0.55, 0.62],                     // paquets visibles autour du plan 2
+  toC: [0.5, 0.78],                                 // passage au plan 3
+  bars: (k) => [0.56 + k * 0.05, 0.8 + k * 0.05],
 };
-const SQ = Math.SQRT1_2;
-// Axe horizontal de l'écran, au sol, pour une caméra placée en (1, 1, 1).
-const along = (s, y) => new THREE.Vector3(s * SQ, y, -s * SQ);
 
+const SURF = { peri: '#9DB0FF', clay: '#FFAF92', grey: '#D5D9E4', ember: '#FF9670' };
+const S = 1.18, H = 0.66, DY = 0.5 + H / 2;
 const DEFS = [
-  { key: 'db',  text: 'Données', size: [2.5, 0.8, 2.5], color: C.white, ink: C.ink,
-    A: new THREE.Vector3(0, 0.4, 0),    B: along(0.95, 0.26) },
-  { key: 'api', text: 'API',     size: [1.8, 0.8, 1.8], color: C.clay,  ink: '#7A2E14',
-    A: new THREE.Vector3(0, 1.2, 0),    B: along(-1.3, 0.26) },
-  { key: 'app', text: 'App',     size: [1.25, 0.9, 1.25], color: C.peri, ink: '#24348C',
-    A: new THREE.Vector3(0, 2.05, 0),   B: along(-3.0, 0.3) },
-  { key: 'ia',  text: 'IA',      size: [1.05, 1.05, 1.05], color: C.ink, ink: '#FFFFFF',
-    A: new THREE.Vector3(2.1, 0.525, -0.9), B: along(2.85, 0.34) },
+  { key: 'web', text: 'Web', tint: SURF.peri, ink: '#1F2E86', dock: [-0.86, DY, 0.86], ang: 0, h: 1.9 },
+  { key: 'mobile', text: 'Mobile', tint: SURF.clay, ink: '#7A2E14', dock: [0.86, DY, 0.86], ang: Math.PI / 2, h: 2.5 },
+  { key: 'soft', text: 'Logiciel', tint: SURF.grey, ink: '#22283A', dock: [-0.86, DY, -0.86], ang: Math.PI, h: 2.2 },
+  { key: 'data', text: 'Analyse', tint: SURF.ember, ink: '#7A2E14', dock: [0.86, DY, -0.86], ang: Math.PI * 1.5, h: 1.6 },
 ];
-const COLUMNS = [ { n: 4, color: C.clay }, { n: 2, color: C.peri }, { n: 5, color: C.ink } ];
+const AZ = Math.atan2(8, 9); // azimut de la caméra au plan 1 : les étiquettes se lisent de face
 
-let renderer, scene, camera, world;
+let renderer, scene, camera, world, core, coreGlow, coreLight, gridMat, cursorLight, emberGlow;
 let width = innerWidth, height = innerHeight;
-let target = 0, shown = 0, active = true, raf = 0, lastFrame = 0, lastInput = performance.now();
-const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
-const blocks = [], bits = [], packets = [];
-let links, linkMat;
+let target = 0, active = true, raf = 0, simT = 0;
+const mods = [], ripples = [], links = [], packets = [];
+let linkMat, rippleIdx = 0;
 const clock = new THREE.Clock();
-const screenRight = new THREE.Vector3(), screenUp = new THREE.Vector3();
+const intro = { v: reduce ? 1 : 0 };
 
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const win = (w, x) => ss(w[0], w[1], x);
+const lerp = (x, y, t) => x + (y - x) * t;
+const backOut = (t) => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+// Ressort amorti : la valeur suit sa cible avec inertie (k = raideur, c = amortissement).
+const spring = (s, to, k, c, dt) => { if (reduce) { s.x = to; s.v = 0; return; } s.v += (k * (to - s.x) - c * s.v) * dt; s.x += s.v * dt; };
+const prog = { x: 0, v: 0 };
+const tilt = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 } };
+const pointer = { x: 0.2, y: -0.2 };
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hovered = null;
 
-function labelTexture(text, color) {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 512;
-  const g = c.getContext('2d');
-  g.fillStyle = color;
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  const size = text.length > 4 ? 104 : 150;
-  g.font = `500 ${size}px "Space Grotesk", system-ui, sans-serif`;
-  g.fillText(text, 256, 262);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
 
-function material(color) {
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.62, metalness: 0 });
-}
-
-function makeBlock(def) {
-  const [w, h, d] = def.size;
-  const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 5, Math.min(w, h, d) * 0.16), material(def.color));
-  mesh.castShadow = true; mesh.receiveShadow = true;
-  const label = new THREE.Mesh(
-    new THREE.PlaneGeometry(w * 0.9, d * 0.9),
-    new THREE.MeshBasicMaterial({ map: labelTexture(def.text, def.ink), transparent: true, depthWrite: false }),
-  );
-  // Le texte se lit dans l'axe de l'écran : le haut de la texture vise (-1, 0, -1).
-  label.rotation.order = 'YXZ';
-  label.rotation.set(-Math.PI / 2, Math.PI / 4, 0);
-  label.position.y = h / 2 + 0.004;
-  mesh.add(label);
-  world.add(mesh);
-  return { ...def, mesh, drop: reduce ? 0 : 7, phase: Math.random() * Math.PI * 2 };
+function label(text, color, w) {
+  const map = canvasTex(512, 256, (g) => {
+    g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '500 104px "Space Grotesk", system-ui, sans-serif'; g.fillText(text, 256, 132);
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 2), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false }));
+  m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, AZ, 0);
+  return m;
 }
 
 function build() {
   scene = new THREE.Scene();
-  world = new THREE.Group();
-  scene.add(world);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+  scene.environmentIntensity = 0.9;
 
-  scene.add(new THREE.HemisphereLight('#ffffff', '#c7cddc', 1.55));
-  const sun = new THREE.DirectionalLight('#ffffff', 2.1);
-  sun.position.set(-4, 10, 6);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
-  sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9;
-  sun.shadow.radius = 6;
-  sun.shadow.bias = -0.0008;
+  camera = new THREE.PerspectiveCamera(30, 1, 0.1, 120);
+
+  scene.add(new THREE.HemisphereLight('#ffffff', '#cfd4e2', 0.45));
+  const sun = new THREE.DirectionalLight('#ffffff', 2.0);
+  sun.position.set(-5, 12, 6); sun.castShadow = true;
+  sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
+  sun.shadow.radius = 10; sun.shadow.bias = -0.0005;
   scene.add(sun);
-  const rim = new THREE.DirectionalLight('#ffe6dc', 0.6);
-  rim.position.set(6, 4, -5);
-  scene.add(rim);
+  // Deux lumières colorées teintent les reflets du chrome ; une troisième suit le curseur.
+  const rimPeri = new THREE.PointLight('#9FB2FF', 26, 14); rimPeri.position.set(-5, 3, -2); scene.add(rimPeri);
+  const rimClay = new THREE.PointLight('#FFB08F', 22, 14); rimClay.position.set(5, 2.5, 3); scene.add(rimClay);
+  cursorLight = new THREE.PointLight('#ffffff', 16, 12); scene.add(cursorLight);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.11 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  world.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.13 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-  DEFS.forEach((def) => blocks.push(makeBlock(def)));
+  world = new THREE.Group(); scene.add(world);
 
-  // Petits cubes des repères : ils sortent du bloc Données et s'empilent.
-  const bitGeo = new RoundedBoxGeometry(0.62, 0.56, 0.62, 4, 0.1);
-  let i = 0;
-  COLUMNS.forEach((col, j) => {
-    const mat = material(col.color);
-    for (let k = 0; k < col.n; k++) {
-      const mesh = new THREE.Mesh(bitGeo, mat);
-      mesh.castShadow = true; mesh.receiveShadow = true;
-      mesh.scale.setScalar(0.001);
-      world.add(mesh);
-      bits.push({ mesh, index: i++, to: along((j - 1) * 1.45, 0.28 + k * 0.6) });
+  const chrome = new THREE.MeshPhysicalMaterial({ color: '#EEF0F5', metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06 });
+  const smoked = new THREE.MeshPhysicalMaterial({ color: '#ffffff', transmission: 1, roughness: 0.18, thickness: 0.5, ior: 1.5,
+    attenuationColor: new THREE.Color('#3B4157'), attenuationDistance: 0.55, clearcoat: 1, clearcoatRoughness: 0.04 });
+  const glass = (tint) => new THREE.MeshPhysicalMaterial({
+    color: '#ffffff', transmission: 1, roughness: 0.03, thickness: 1.1, ior: 1.5, dispersion: coarse ? 0 : 3,
+    attenuationColor: new THREE.Color(tint), attenuationDistance: 2.2,
+    iridescence: 0.45, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 420],
+    clearcoat: 1, clearcoatRoughness: 0.03,
+  });
+  const matte = (c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+  emberGlow = new THREE.MeshStandardMaterial({ color: '#FF7A50', emissive: '#FF6A3A', emissiveIntensity: 1.6, roughness: 0.3 });
+  const emberSolid = new THREE.MeshPhysicalMaterial({ color: '#FF7A50', emissive: '#FF5A28', emissiveIntensity: 0.35, roughness: 0.2, clearcoat: 1 });
+
+  // Socle : base chromée, plaque de verre fumé, grille qui s'allume, cœur lumineux.
+  const base = new THREE.Group(); world.add(base);
+  const slab = new THREE.Mesh(new RoundedBoxGeometry(3.6, 0.36, 3.6, 8, 0.15), chrome);
+  slab.position.y = 0.18; slab.castShadow = slab.receiveShadow = true; base.add(slab);
+  const plate = new THREE.Mesh(new RoundedBoxGeometry(3.2, 0.14, 3.2, 6, 0.06), smoked);
+  plate.position.y = 0.43; plate.receiveShadow = true; base.add(plate);
+  const gridTex = canvasTex(512, 512, (g) => {
+    g.strokeStyle = '#FF8A60'; g.lineWidth = 3;
+    for (let i = 1; i < 8; i++) {
+      const x = i * 64;
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 512); g.stroke();
+      g.beginPath(); g.moveTo(0, x); g.lineTo(512, x); g.stroke();
     }
   });
-
-  // Liaisons pointillées et paquets qui circulent entre les couches (plan 2).
-  const order = ['app', 'api', 'db', 'ia'].map((k) => DEFS.find((d) => d.key === k).B.clone().setY(0.02));
-  linkMat = new THREE.LineDashedMaterial({ color: C.ink, dashSize: 0.16, gapSize: 0.12, transparent: true, opacity: 0 });
-  links = new THREE.Line(new THREE.BufferGeometry().setFromPoints(order), linkMat);
-  links.computeLineDistances();
-  world.add(links);
-  const route = new THREE.CatmullRomCurve3(order.map((p) => p.clone().setY(0.3)), false, 'catmullrom', 0.1);
-  const packetGeo = new THREE.SphereGeometry(0.13, 20, 14);
-  for (let p = 0; p < 3; p++) {
-    const mesh = new THREE.Mesh(packetGeo, new THREE.MeshStandardMaterial({ color: C.ember, roughness: 0.4, emissive: C.ember, emissiveIntensity: 0.25 }));
-    mesh.castShadow = true;
-    mesh.scale.setScalar(0.001);
-    world.add(mesh);
-    packets.push({ mesh, offset: p / 3, route });
+  gridMat = new THREE.MeshBasicMaterial({ map: gridTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 3.0), gridMat);
+  grid.rotation.x = -Math.PI / 2; grid.position.y = 0.505; base.add(grid);
+  core = new THREE.Mesh(new THREE.SphereGeometry(0.24, 48, 32), emberGlow);
+  core.position.y = 0.7; base.add(core);
+  // Halo du cœur : un sprite en dégradé, plus léger qu'un post-traitement et compatible
+  // avec le fond transparent du canevas.
+  const glowTex = canvasTex(256, 256, (g) => {
+    const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    r.addColorStop(0, 'rgba(255,170,130,0.9)'); r.addColorStop(0.35, 'rgba(255,122,80,0.35)'); r.addColorStop(1, 'rgba(255,122,80,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  });
+  coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.5 }));
+  coreGlow.position.y = 0.72; coreGlow.scale.setScalar(1.4); base.add(coreGlow);
+  coreLight = new THREE.PointLight('#FF7A50', 1.5, 3.4); coreLight.position.y = 0.8; base.add(coreLight);
+  for (let i = 0; i < 4; i++) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 96), new THREE.MeshBasicMaterial({ color: '#FF8A5C', transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.51; base.add(m); ripples.push({ m, t: 1 });
   }
+
+  // Modules en verre, chacun avec son objet à l'intérieur.
+  DEFS.forEach((d, i) => {
+    const g = new THREE.Group();
+    const shell = new THREE.Mesh(new RoundedBoxGeometry(S, H, S, 8, 0.16), glass(d.tint));
+    shell.castShadow = true; g.add(shell);
+    const inner = new THREE.Group(); g.add(inner);
+    if (d.key === 'web') {
+      const scr = new THREE.Mesh(new RoundedBoxGeometry(0.74, 0.44, 0.05, 3, 0.02), matte('#7F95F2'));
+      scr.rotation.y = AZ; inner.add(scr);
+      [[0.14, 0.42], [0.02, 0.28], [-0.1, 0.34]].forEach(([y, w]) => {
+        const l = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, 0.02), matte('#EEF1FF'));
+        l.position.set(-0.22 + w / 2, y, 0.035); scr.add(l);
+      });
+    } else if (d.key === 'mobile') {
+      const ph = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.5, 0.05, 3, 0.05), matte('#2A2F3D'));
+      ph.rotation.y = AZ; inner.add(ph);
+      const sc = new THREE.Mesh(new RoundedBoxGeometry(0.23, 0.42, 0.01, 2, 0.03), emberSolid);
+      sc.position.z = 0.03; ph.add(sc);
+    } else if (d.key === 'soft') {
+      [[-0.15, -0.1, '#2A2F3D'], [0.15, -0.1, '#FFB59C'], [0, 0.12, '#B4C3FF']].forEach(([x, y, c]) => {
+        const cb = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.22, 0.24, 3, 0.05), matte(c));
+        cb.position.set(x, y, 0); inner.add(cb);
+      });
+    }
+    const bars = [];
+    if (d.key === 'data') {
+      [4, 2, 5].forEach((v, k) => {
+        const b = new THREE.Mesh(new RoundedBoxGeometry(0.18, 1, 0.18, 3, 0.05), k === 2 ? emberSolid : chrome);
+        b.position.set((k - 1) * 0.28, 0, 0); b.userData.v = v; inner.add(b); bars.push(b);
+      });
+    }
+    inner.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    const lab = label(d.text, d.ink, 0.98); lab.position.y = H / 2 + 0.004; g.add(lab);
+    world.add(g);
+    const r = new THREE.Euler((Math.random() - 0.5) * 0.8, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.6);
+    mods.push({ ...d, g, shell, bars, i, rot0: new THREE.Quaternion().setFromEuler(r), dockV: new THREE.Vector3(...d.dock),
+      phase: Math.random() * 6.28, lift: { x: 0, v: 0 }, landed: false, dock: 0 });
+  });
+
+  // Liaisons et paquets lumineux entre le cœur et chaque module.
+  const linkGeo = new THREE.CylinderGeometry(0.018, 0.018, 1, 10, 1, true);
+  linkMat = new THREE.MeshBasicMaterial({ color: '#FF8A5C', transparent: true, opacity: 0, toneMapped: false });
+  const packetMat = new THREE.MeshBasicMaterial({ color: '#FFB08F', toneMapped: false });
+  const packetGeo = new THREE.SphereGeometry(0.055, 16, 12);
+  mods.forEach(() => {
+    const l = new THREE.Mesh(linkGeo, linkMat); world.add(l); links.push(l);
+    const p = new THREE.Mesh(packetGeo, packetMat); p.scale.setScalar(0.001); world.add(p); packets.push(p);
+  });
 }
 
-function frame() {
-  const aspect = width / height;
-  const half = aspect >= 1 ? 5.2 : Math.max(5.2, 4.4 / aspect);
-  camera.left = -half * aspect; camera.right = half * aspect;
-  camera.top = half; camera.bottom = -half;
-  camera.updateProjectionMatrix();
-  screenRight.setFromMatrixColumn(camera.matrixWorld, 0);
-  screenUp.setFromMatrixColumn(camera.matrixWorld, 1);
+function fireRipple(x, z) { const r = ripples[rippleIdx++ % ripples.length]; r.m.position.x = x; r.m.position.z = z; r.t = 0; }
+
+function pick() {
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(mods.map((m) => m.shell), false)[0];
+  hovered = hit ? mods.find((m) => m.shell === hit.object) : null;
 }
 
 function resize() {
   width = innerWidth; height = innerHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, width < 760 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 2));
   renderer.setSize(width, height, false);
-  frame();
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
   wake();
 }
 
-function update(time, dt) {
-  const k = reduce ? 1 : 1 - Math.pow(0.9, dt * 60);
-  shown += (target - shown) * (reduce ? 1 : 1 - Math.pow(0.9, dt * 60));
-  mouse.sx += (mouse.x - mouse.sx) * k;
-  mouse.sy += (mouse.y - mouse.sy) * k;
-  const p = shown;
-  const toB = ss(0.17, 0.32, p);           // la pile se sépare
-  const toC = ss(0.54, 0.68, p);           // les blocs s'effacent
+const tmpQ = new THREE.Quaternion(), idQ = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+const a = new THREE.Vector3(), b = new THREE.Vector3(), c3 = new THREE.Vector3(), mid = new THREE.Vector3(), dir = new THREE.Vector3();
+const LOOK = new THREE.Vector3();
+
+function update(dt) {
+  simT += dt; const t = simT;
+  spring(prog, target, 60, 2 * Math.sqrt(60), dt);
+  const p = Math.min(1, Math.max(0, prog.x));
+  spring(tilt.x, pointer.x, 30, 8, dt); spring(tilt.y, pointer.y, 30, 8, dt);
   const portrait = width / height < 1;
+  const iv = intro.v;
+  const toB = win(W.turn, p), toC = win(W.toC, p);
+  world.rotation.y = toB * Math.PI * 0.25;
 
-  // Placement à l'écran : l'objet laisse la place au texte de chaque plan.
-  // Demi-largeur visible : on cale l'objet au centre de la moitié libre de l'écran.
-  const halfW = camera.right;
-  const sx = portrait ? 0 : halfW * (0.5 * (1 - toB) - 0.45 * toB * (1 - toC) + 0.42 * toC);
-  const sy = portrait ? camera.top * (-0.64 * (1 - toB) + toB * (0.6 - 0.14 * toC)) : -0.3;
-  world.position.copy(screenRight).multiplyScalar(sx).addScaledVector(screenUp, sy);
-  world.rotation.y = mouse.sx * 0.12;
-  world.rotation.x = mouse.sy * 0.03;
+  // Plan 1 : orbite lente. Plan 1 → 2 : chaque module plonge en arc et s'emboîte.
+  const R = portrait ? 2.2 : 3.1;
+  const orbit = reduce ? 0 : t * 0.16;
+  for (const m of mods) {
+    const e0 = win(W.dock(m.i), p);
+    const e = reduce ? (p > 0.12 ? 1 : 0) : backOut(e0);
+    const ang = m.ang + orbit + 0.6;
+    c3.set(Math.cos(ang) * R, m.h * (portrait ? 0.6 : 1) + (reduce ? 0 : Math.sin(t * 0.9 + m.phase) * 0.12), Math.sin(ang) * R);
+    c3.y += (1 - iv) * (5 + m.i * 1.2);
+    m.g.position.lerpVectors(c3, m.dockV, e);
+    m.g.position.y += Math.sin(Math.min(1, e0) * Math.PI) * 1.1;
+    m.g.quaternion.slerpQuaternions(m.rot0, idQ, Math.min(1, e0));
+    if (!reduce) { tmpQ.setFromAxisAngle(up, (t * 0.35 + m.phase) * (1 - e0)); m.g.quaternion.premultiply(tmpQ); }
+    if (e0 > 0.985 && !m.landed) { m.landed = true; if (!reduce) fireRipple(m.dockV.x, m.dockV.z); }
+    if (e0 < 0.9) m.landed = false;
+    spring(m.lift, hovered === m ? 0.36 : 0, 170, 13, dt);
+    m.g.position.y += m.lift.x;
+    if (m.key === 'data') m.g.position.y += toC * 0.6; else m.g.position.y -= toC * 0.12;
+    m.dock = e0;
+  }
+  mods[3].bars.forEach((bar, k) => {
+    const g0 = reduce ? toC : backOut(win(W.bars(k), p));
+    const hgt = 0.28 + Math.max(0, g0) * bar.userData.v * 0.34;
+    bar.scale.y = hgt; bar.position.y = -H / 2 + 0.07 + hgt / 2;
+  });
 
-  for (const b of blocks) {
-    const pos = b.A.clone().lerp(b.B, toB);
-    pos.y += b.drop - toC * 2.6;
-    if (!reduce) pos.y += Math.sin(time * 1.3 + b.phase) * 0.05 * (1 - toC);
-    b.mesh.position.copy(pos);
-    b.mesh.rotation.y = toB * (1 - toC) * Math.sin(b.phase) * 0.12;
-    b.mesh.scale.setScalar(Math.max(0.001, (1 - 0.35 * toB) * (1 - toC)));
+  // Cœur, grille, ondes, liaisons.
+  const docked = mods.reduce((s, m) => s + m.dock, 0) / mods.length;
+  core.scale.setScalar(0.8 + docked * 0.3 + (reduce ? 0 : Math.sin(t * 2.2) * 0.04 * (0.4 + docked)));
+  emberGlow.emissiveIntensity = 1.6 + docked * 1.2;
+  coreGlow.material.opacity = 0.35 + docked * 0.45;
+  coreGlow.scale.setScalar(1.2 + docked * 0.8);
+  coreLight.intensity = 1.5 + docked * 3.5;
+  gridMat.opacity = docked * 0.32 * (1 - toC * 0.5);
+  for (const r of ripples) {
+    if (r.t >= 1) { r.m.material.opacity = 0; continue; }
+    r.t = Math.min(1, r.t + dt / 0.9);
+    r.m.scale.setScalar(0.15 + (1 - Math.pow(1 - r.t, 3)) * 1.1);
+    r.m.material.opacity = (1 - r.t) * 0.9;
+  }
+  linkMat.opacity = 0.9 * ss(0.12, 0.32, p) * (1 - toC * 0.7);
+  const flow = ss(W.flow[0], W.flow[1], p) * (1 - ss(W.flow[2], W.flow[3], p));
+  a.set(0, 0.7, 0);
+  mods.forEach((m, k) => {
+    b.copy(m.g.position); b.y -= H / 2 - 0.04;
+    const len = a.distanceTo(b); mid.addVectors(a, b).multiplyScalar(0.5);
+    links[k].position.copy(mid); links[k].scale.set(1, Math.max(0.001, len), 1);
+    links[k].quaternion.setFromUnitVectors(up, dir.subVectors(b, a).normalize());
+    packets[k].position.lerpVectors(a, b, reduce ? 0.5 : (t * 0.8 + k * 0.25) % 1);
+    packets[k].scale.setScalar(Math.max(0.001, flow));
+  });
+
+  // Caméra : orbite entre les plans, parallaxe au curseur, travelling arrière à l'entrée.
+  const az = lerp(lerp(0.74, 0.5, toB), 0.12, toC) + tilt.x.x * 0.1;
+  const el = lerp(lerp(0.5, 0.66, toB), 0.42, toC) - tilt.y.x * 0.05;
+  // Sur téléphone, le plan 1 garde l'objet petit, sous le texte d'accueil.
+  const dist = (portrait ? 27 : 17.5) * lerp(lerp(portrait ? 1.2 : 1, 0.8, toB), portrait ? 0.98 : 0.84, toC) + (1 - iv) * 6;
+  LOOK.set(toC * 0.5, 0.6 + toC * 0.7, -toC * 0.5);
+  camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist).add(LOOK);
+  camera.lookAt(LOOK);
+  // L'objet laisse la place au texte : à droite, puis à gauche (plan 2, texte à droite),
+  // puis à droite ; sur téléphone, en bas puis en haut.
+  if (portrait) {
+    const fy = lerp(-0.36, lerp(0.29, 0.23, toC), toB);
+    camera.setViewOffset(width, height, 0, fy * height, width, height);
+  } else {
+    const fx = lerp(lerp(0.24, -0.22, toB), 0.28, toC);
+    camera.setViewOffset(width, height, -fx * width, 0.02 * height, width, height);
   }
 
-  const flow = toB * (1 - ss(0.5, 0.56, p));
-  linkMat.opacity = 0.38 * flow;
-  linkMat.dashOffset = reduce ? 0 : -time * 0.6;
-  links.visible = flow > 0.01;
-  for (const pk of packets) {
-    const t = reduce ? pk.offset : (time * 0.16 + pk.offset) % 1;
-    pk.mesh.position.copy(pk.route.getPointAt(t));
-    pk.mesh.scale.setScalar(Math.max(0.001, flow));
-  }
-
-  const source = new THREE.Vector3(0, 0.4, 0).lerp(DEFS[0].B, toB);
-  for (const bit of bits) {
-    const c = ss(0.6 + bit.index * 0.011, 0.68 + bit.index * 0.011, p);
-    const pos = source.clone().lerp(bit.to, c);
-    pos.y += Math.sin(c * Math.PI) * 1.6;
-    bit.mesh.position.copy(pos);
-    bit.mesh.rotation.y = (1 - c) * 1.2;
-    bit.mesh.scale.setScalar(Math.max(0.001, c));
-  }
+  cursorLight.position.set(tilt.x.x * 6, 4.5 - tilt.y.x * 2, 5 + tilt.y.x * 2);
 }
 
-function loop(now) {
+function loop() {
   raf = 0;
   if (!active || document.hidden) return;
-  const settling = Math.abs(target - shown) > 0.0005 || blocks.some((b) => b.drop > 0.001);
-  const idle = now - lastInput > 4000;
-  if (reduce && !settling) { render(now); return; }
   raf = requestAnimationFrame(loop);
-  const fps = settling || !idle ? 60 : 24;
-  if (lastFrame && now - lastFrame < 1000 / fps - 1) return;
-  render(now);
-}
-
-function render(now) {
-  const dt = Math.min(clock.getDelta(), 0.1);
-  lastFrame = now;
-  update(clock.elapsedTime, dt);
+  const dt = Math.min(clock.getDelta(), 1 / 30);
+  update(dt);
   renderer.render(scene, camera);
 }
 
 function wake() {
-  if (renderer && active && !raf && !document.hidden) raf = requestAnimationFrame(loop);
+  if (scene && active && !raf && !document.hidden) { clock.getDelta(); raf = requestAnimationFrame(loop); }
 }
 
 export function setProgress(p) { target = Math.min(1, Math.max(0, p)); wake(); }
-export function setActive(on) { active = on; if (on) { clock.getDelta(); wake(); } }
+export function setActive(on) { active = on; if (on) wake(); }
 
-export function start(canvas) {
+export async function start(canvas) {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.setClearColor(0x000000, 0);
 
-  camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-  camera.position.set(12, 12, 12);
-  camera.lookAt(0, 0.8, 0);
-  camera.updateMatrixWorld();
-
+  await document.fonts.load('500 104px "Space Grotesk"').catch(() => {});
   build();
   resize();
-  shown = target;
+  prog.x = target;
 
   addEventListener('resize', resize);
   addEventListener('pointermove', (e) => {
-    mouse.x = (e.clientX / innerWidth) * 2 - 1;
-    mouse.y = (e.clientY / innerHeight) * 2 - 1;
-    lastInput = performance.now();
+    pointer.x = (e.clientX / innerWidth) * 2 - 1;
+    pointer.y = (e.clientY / innerHeight) * 2 - 1;
+    if (e.pointerType === 'mouse') { ndc.set(pointer.x, -pointer.y); pick(); }
     wake();
   }, { passive: true });
-  addEventListener('scroll', () => { lastInput = performance.now(); }, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { clock.getDelta(); wake(); } });
+  // Au doigt, un appui soulève le module touché un instant.
+  addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); pick();
+    setTimeout(() => { hovered = null; }, 1000);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
-  // Moment d'entrée : les blocs tombent et rebondissent l'un après l'autre.
-  if (!reduce) {
-    gsap.to(blocks, { drop: 0, duration: 1.1, ease: 'bounce.out', stagger: 0.14, delay: 0.25, onUpdate: wake });
-  }
+  if (!reduce) gsap.to(intro, { v: 1, duration: 2.2, ease: 'expo.out', delay: 0.1 });
   wake();
-  window.__iso = { setProgress, snap: (p) => { target = shown = p; wake(); } };
+  // Vérification : avance la scène de n images d'un coup (outils de test, sans effet sinon).
+  window.__iso = { setProgress, settle(n = 120, p) { if (p != null) target = p; intro.v = 1; for (let i = 0; i < n; i++) update(1 / 60); renderer.render(scene, camera); } };
 }

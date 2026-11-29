@@ -347,6 +347,7 @@ p { text-wrap: pretty; }
 .chip-clay { background: var(--clay); box-shadow: 3px 3px 0 var(--clay-edge); }
 .chip-white { background: var(--face); box-shadow: 3px 3px 0 var(--edge), 0 0 0 1px var(--line); }
 .chip-ink { background: var(--slate); box-shadow: 3px 3px 0 var(--slate-edge); }
+.chip-ember { background: #FF8A5C; box-shadow: 3px 3px 0 #D9603A; }
 
 .figures {
   margin-top: 40px;
