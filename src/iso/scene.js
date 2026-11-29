@@ -150,7 +150,7 @@ function resize() {
 
 function update(time, dt) {
   const k = reduce ? 1 : 1 - Math.pow(0.9, dt * 60);
-  shown += (target - shown) * (reduce ? 1 : 1 - Math.pow(0.82, dt * 60));
+  shown += (target - shown) * (reduce ? 1 : 1 - Math.pow(0.9, dt * 60));
   mouse.sx += (mouse.x - mouse.sx) * k;
   mouse.sy += (mouse.y - mouse.sy) * k;
   const p = shown;

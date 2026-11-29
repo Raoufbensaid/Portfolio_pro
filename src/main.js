@@ -33,12 +33,28 @@ if (hasWebGL()) {
 }
 
 // L'ouverture pilote la scène ; ensuite la scène s'efface et cesse de calculer.
+const PLANS = [0, 0.4, 1];
+let planFrom = 0;
 ScrollTrigger.create({
   trigger: stage, start: 'top top', end: 'bottom bottom',
   // Sans animation des plans (mouvement réduit), la scène suit directement le défilement.
   onUpdate: (self) => { if (!framesTl) { stageP = self.progress; if (iso) iso.setProgress(stageP); } },
-  // Un geste suffit pour passer d'un plan à l'autre : le défilement se cale sur les trois plans.
-  snap: { snapTo: [0, 0.4, 1], duration: { min: 0.2, max: 0.5 }, delay: 0.05, ease: 'power2.out', directional: true },
+  // Un geste = un plan. Le calage part du dernier plan atteint, pas de l'endroit où l'élan
+  // du doigt s'est arrêté : un balayage rapide ne peut plus sauter le plan 2.
+  snap: {
+    snapTo: (v) => {
+      const i = PLANS.indexOf(planFrom);
+      if (i < 0 || Math.abs(v - planFrom) > 0.75) return PLANS.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
+      if (v > planFrom + 0.02) return PLANS[Math.min(i + 1, PLANS.length - 1)];
+      if (v < planFrom - 0.02) return PLANS[Math.max(i - 1, 0)];
+      return planFrom;
+    },
+    duration: { min: 0.6, max: 1 }, delay: 0.06, ease: 'sine.inOut',
+    onComplete: (self) => { planFrom = PLANS.reduce((a, b) => (Math.abs(b - self.progress) < Math.abs(a - self.progress) ? b : a)); },
+  },
+  onLeave: () => { planFrom = 1; },
+  onEnterBack: () => { planFrom = 1; },
+  onLeaveBack: () => { planFrom = 0; },
 });
 gsap.fromTo(canvas, { autoAlpha: 1 }, {
   autoAlpha: 0, ease: 'none', immediateRender: false,
@@ -73,8 +89,8 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   // Les trois plans de l'ouverture, calés sur l'objet :
   // assemblé (plan 1), éclaté (plan 2), recomposé (plan 3).
   const frames = gsap.timeline({
-    defaults: { ease: 'power2.inOut', duration: 0.06 },
-    scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.25 },
+    defaults: { ease: 'sine.inOut', duration: 0.09 },
+    scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
     onUpdate: () => { stageP = frames.progress(); if (iso) iso.setProgress(stageP); },
   });
   framesTl = frames;
