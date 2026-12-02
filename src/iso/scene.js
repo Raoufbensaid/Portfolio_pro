@@ -1,7 +1,7 @@
 // Ouverture en verre et chrome. Plan 1 : quatre modules en verre (Web, Mobile, Logiciel,
 // Analyse) tournent en orbite autour d'un socle chromé. Plan 2 : ils plongent et s'emboîtent
 // dans le socle, une onde part à chaque arrivée, des paquets circulent depuis le cœur.
-// Plan 3 : Analyse monte et ses barres sortent du verre (4, 2, 5 : les repères affichés).
+// Plan 3 : Analyse monte et ses barres sortent du verre (1, 1, 15 : le compte des applications affiché).
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -164,7 +164,7 @@ function build() {
     }
     const bars = [];
     if (d.key === 'data') {
-      [4, 2, 5].forEach((v, k) => {
+      [1, 1, 15].forEach((v, k) => {
         const b = new THREE.Mesh(new RoundedBoxGeometry(0.18, 1, 0.18, 3, 0.05), k === 2 ? emberSolid : chrome);
         b.position.set((k - 1) * 0.28, 0, 0); b.userData.v = v; inner.add(b); bars.push(b);
       });
@@ -241,7 +241,7 @@ function update(dt) {
   }
   mods[3].bars.forEach((bar, k) => {
     const g0 = reduce ? toC : backOut(win(W.bars(k), p));
-    const hgt = 0.28 + Math.max(0, g0) * bar.userData.v * 0.34;
+    const hgt = 0.28 + Math.max(0, g0) * bar.userData.v * 0.115;
     bar.scale.y = hgt; bar.position.y = -H / 2 + 0.07 + hgt / 2;
   });
 

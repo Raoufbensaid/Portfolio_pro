@@ -306,7 +306,7 @@ p { text-wrap: pretty; }
 .frame-1, .frame-3 { align-items: flex-start; }
 .frame-2 { align-items: flex-end; }
 .frame-2 > * { width: min(100%, 600px); }
-.frame-2 .display-2 { font-size: clamp(2.3rem, 4.2vw, 4.2rem); }
+.frame-2 .display-2 { font-size: clamp(2.1rem, 3.8vw, 3.8rem); }
 
 .hello { display: inline-flex; align-items: center; gap: 12px; color: var(--ink-2); font-weight: 500; }
 .hello-avatar {
@@ -327,16 +327,17 @@ p { text-wrap: pretty; }
 .avail-dot { width: 8px; height: 8px; border-radius: 999px; background: #22A355; box-shadow: 0 0 0 3px rgba(34, 163, 85, 0.2); }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
 
-.crafts { margin-top: 34px; display: grid; gap: 12px; }
+.crafts { margin-top: 26px; display: grid; gap: 10px; }
 .crafts li {
   display: flex; align-items: center; gap: 16px;
-  padding: 14px 18px;
+  padding: 11px 18px;
   border-radius: var(--radius-s);
   background: var(--face);
   box-shadow: var(--block-low), 0 0 0 1px var(--line);
 }
 .crafts h3 { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.01em; }
-.crafts p { margin-top: 2px; color: var(--ink-2); font-size: 0.9rem; }
+.crafts p { margin-top: 2px; color: var(--ink-2); font-size: 0.9rem; line-height: 1.4; }
+.crafts .craft-tools { color: var(--ink); font-size: 0.8125rem; font-weight: 500; }
 
 /* Pastille-cube : la couleur du bloc 3D correspondant. */
 .chip {
@@ -349,21 +350,16 @@ p { text-wrap: pretty; }
 .chip-ink { background: var(--slate); box-shadow: 3px 3px 0 var(--slate-edge); }
 .chip-ember { background: #FF8A5C; box-shadow: 3px 3px 0 #D9603A; }
 
-.figures {
-  margin-top: 40px;
-  display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 18px clamp(28px, 5vw, 64px);
+/* Écran 3 : le compte des applications, ligne par ligne. */
+.builds { margin-top: 38px; width: min(100%, 520px); list-style: none; padding: 0; }
+.builds li {
+  display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 18px; align-items: center;
+  padding: 16px 0; border-top: 1px solid var(--line-2);
 }
-.figure dt {
-  font-weight: 300; font-size: clamp(3rem, 6vw, 5.4rem); line-height: 1; letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-.figure dd { margin-top: 12px; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.4; }
-.figure dt::before {
-  content: ""; display: block; width: 28px; height: 6px; border-radius: 3px; margin-bottom: 16px;
-}
-.figure:nth-child(1) dt::before { background: var(--clay-edge); }
-.figure:nth-child(2) dt::before { background: var(--peri-edge); }
-.figure:nth-child(3) dt::before { background: var(--slate); }
+.builds b { font-weight: 300; font-size: 2.6rem; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.builds h3 { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+.builds p { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.4; }
+.frame-3 .count { display: inline-block; min-width: 1.05em; font-variant-numeric: tabular-nums; }
 
 .scroll-cue {
   position: absolute; left: 50%; bottom: 22px; translate: -50% 0;
@@ -386,18 +382,24 @@ p { text-wrap: pretty; }
   .hero-lead { margin-top: 18px; font-size: 1rem; }
   .avail { margin-top: 16px; }
   .actions { margin-top: 22px; }
-  .crafts { margin-top: 20px; gap: 8px; }
-  .crafts li { padding: 10px 14px; gap: 12px; }
+  .crafts { margin-top: 14px; gap: 6px; }
+  .crafts li { padding: 7px 14px; gap: 12px; }
+  .js .frame-2 { padding-bottom: 20px; }
   .crafts h3 { font-size: 0.95rem; }
   .crafts p { font-size: 0.82rem; }
-  .figures { margin-top: 26px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .figure dt { font-size: clamp(2rem, 9vw, 3rem); }
-  .figure dt::before { margin-bottom: 10px; }
-  .figure dd { font-size: 0.78rem; margin-top: 8px; }
+  .builds { margin-top: 18px; }
+  .builds li { grid-template-columns: 2.6rem minmax(0, 1fr); gap: 12px; padding: 10px 0; }
+  .builds b { font-size: 1.9rem; }
+  .builds p { font-size: 0.85rem; }
+  .crafts .craft-tools { font-size: 0.76rem; }
 }
 @media (max-aspect-ratio: 1/1) and (max-height: 720px) {
   .hero-lead { display: none; }
 }
+
+/* Écrans courts : la phrase d'explication cède la place, les outils restent. */
+@media (max-height: 780px) { .crafts .craft-what { display: none; } .crafts { gap: 7px; } }
+@media (max-aspect-ratio: 1/1) and (max-height: 860px) { .crafts .craft-what { display: none; } }
 
 /* ---------- Sections ---------- */
 
@@ -894,7 +896,7 @@ p { text-wrap: pretty; }
   .webgl { transition: none; }
 }
 
-/* ---------- Ra Pilot : un schéma en étoile, chaque app se clique ---------- */
+/* ---------- Ra Pilot : 15 touches reliées, chaque app se clique ---------- */
 .app-state {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 3px 9px; border-radius: 999px;
@@ -911,37 +913,40 @@ p { text-wrap: pretty; }
 .app-detail[hidden] { display: none; }
 .case .app-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .app-title .app-state { font-size: 0.8rem; }
-.app-soon { margin-top: 16px; color: var(--ink-2); max-width: 34em; }
+.feat-title { margin-top: 22px; }
+.feats { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; color: var(--ink-2); }
+.feats li { position: relative; padding-left: 18px; line-height: 1.45; }
+.feats li::before { content: ""; position: absolute; left: 1px; top: 0.5em; width: 7px; height: 7px; border-radius: 2px; background: var(--clay-edge); }
+.case-more { justify-self: start; white-space: normal; }
+.app-open { margin-top: 18px; }
 
 .hub-map { padding: 0; min-height: 0; }
 @media (min-width: 1000px) { .hub-map { padding: 0; } }
-.hub-map { position: relative; aspect-ratio: 1; width: 100%; max-width: 420px; justify-self: center; }
+.hub-map { position: relative; aspect-ratio: 5 / 4; width: 100%; max-width: 480px; justify-self: center; }
 .hub-links { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hub-links path { fill: none; stroke: #B9C0CE; stroke-width: 1.4; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
 .hub { position: absolute; inset: 0; }
 .hub-app {
   position: absolute; left: var(--x); top: var(--y); translate: -50% -50%;
   display: grid; justify-items: center; gap: 4px;
-  width: 96px; padding: 0; border: 0; background: none; cursor: pointer;
+  width: 20%; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; color: var(--ink);
   -webkit-tap-highlight-color: transparent;
 }
 .hub-chip {
   display: grid; place-items: center;
-  width: 62px; height: 62px; border-radius: 16px;
-  background: var(--face);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 6px 0 -1px var(--edge), 0 0 0 1px var(--line), 0 14px 18px -12px rgba(22, 25, 34, 0.35);
+  width: 54px; height: 54px; border-radius: 15px;
+  background: var(--c); color: var(--ci);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 5px 0 0 var(--ce), 0 0 0 1px var(--line), 0 14px 18px -12px rgba(22, 25, 34, 0.35);
   transform: translateY(0);
   transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 200ms ease;
 }
-.hub-chip .app-ico { width: 38px; height: 38px; }
-.hub-chip b { font-size: 1.1rem; font-weight: 500; color: var(--ink-3); }
-.hub-name { font-size: 0.82rem; font-weight: 500; line-height: 1.2; }
-.hub-app .app-state { font-size: 0.64rem; padding: 2px 7px; gap: 4px; }
-.hub-app.is-core .hub-chip { width: 84px; height: 84px; border-radius: 22px; }
-.hub-app.is-core .app-ico { width: 52px; height: 52px; }
+.hub-chip .app-ico { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.hub-name { margin-top: 5px; font-size: 0.8rem; font-weight: 500; line-height: 1.2; }
+.hub-app.is-core .hub-chip { width: 66px; height: 66px; border-radius: 18px; }
+.hub-app.is-core .app-ico { width: 32px; height: 32px; }
 @media (hover: hover) and (pointer: fine) {
-  .hub-app:hover .hub-chip { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 0 -1px var(--edge), 0 0 0 1px var(--line-2), 0 18px 22px -12px rgba(22, 25, 34, 0.4); }
+  .hub-app:hover .hub-chip { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 7px 0 0 var(--ce), 0 0 0 1px var(--line-2), 0 18px 22px -12px rgba(22, 25, 34, 0.4); }
 }
 .hub-app:focus-visible { outline: none; }
 .hub-app:focus-visible .hub-chip { outline: 2px solid var(--clay-edge); outline-offset: 4px; }
@@ -949,35 +954,12 @@ p { text-wrap: pretty; }
 .hub-app[aria-pressed="true"] .hub-chip,
 .hub-app:active .hub-chip {
   transform: translateY(5px);
-  background: #FFF3EE;
-  box-shadow: inset 0 2px 5px rgba(166, 58, 18, 0.18), 0 1px 0 0 var(--clay-edge), 0 0 0 1.5px var(--clay-edge);
+  box-shadow: inset 0 2px 5px rgba(22, 25, 34, 0.2), 0 0 0 3px var(--paper), 0 0 0 5px var(--clay-edge);
 }
 .hub-app[aria-pressed="true"] .hub-name { color: var(--clay-ink); }
 
-/* Les logos bougent quand leur app est mise en avant. */
-.ico-pilot .needle { transform-origin: 22px 26px; }
-.hub-app[aria-pressed="true"] .ico-pilot .needle { animation: needle 2.4s var(--ease-out) infinite; }
-.ico-budget .bar { transform-box: fill-box; transform-origin: bottom; }
-.hub-app[aria-pressed="true"] .ico-budget .bar { animation: bar-grow 1.8s var(--ease-out) infinite alternate; }
-.hub-app[aria-pressed="true"] .ico-budget .bar:nth-of-type(2) { animation-delay: 0.12s; }
-.hub-app[aria-pressed="true"] .ico-budget .bar:nth-of-type(3) { animation-delay: 0.24s; }
-.ico-devis .check { transform-box: fill-box; }
-.hub-app[aria-pressed="true"] .ico-devis .check { animation: check-pop 2.2s var(--ease-out) infinite; }
-.ico-sign .ink { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.hub-app[aria-pressed="true"] .ico-sign .ink { animation: sign-draw 2.6s ease-in-out infinite; }
-.hub-app[aria-pressed="true"] .ico-crm .dots circle { animation: node-glow 1.6s ease-in-out infinite; }
-.hub-app[aria-pressed="true"] .ico-crm .dots circle:nth-child(2n) { animation-delay: 0.5s; }
-.ico-racine .leaves circle { transform-box: fill-box; transform-origin: center; }
-.hub-app[aria-pressed="true"] .ico-racine .leaves circle { animation: leaf 2s var(--ease-out) infinite; }
-.hub-app[aria-pressed="true"] .ico-racine .leaves circle:nth-child(odd) { animation-delay: 0.3s; }
-
 @keyframes live-pulse { 50% { box-shadow: 0 0 0 4px rgba(11, 122, 95, 0.18); } }
-@keyframes needle { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 60% { transform: rotate(6deg); } }
-@keyframes bar-grow { from { transform: scaleY(0.55); } to { transform: scaleY(1); } }
-@keyframes check-pop { 0%, 60%, 100% { transform: translate(0, 0); } 30% { transform: translate(2px, -3px); } }
 @keyframes sign-draw { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
-@keyframes node-glow { 50% { fill: #fff; } }
-@keyframes leaf { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
 
 /* DeliverConnect : le logo devant le titre, la route se trace à l'ouverture. */
 .case h3.has-logo { display: flex; align-items: center; gap: 14px; }
@@ -989,14 +971,14 @@ p { text-wrap: pretty; }
 
 @media (max-width: 999px) {
   .case-hub .app-detail { order: 5; }
-  .case-hub .hub-map { order: 4; margin-top: 22px; max-width: 360px; aspect-ratio: 4 / 5; }
-  .hub-app { width: 78px; }
-  .hub-chip { width: 50px; height: 50px; border-radius: 13px; }
-  .hub-chip .app-ico { width: 30px; height: 30px; }
-  .hub-app.is-core .hub-chip { width: 66px; height: 66px; border-radius: 18px; }
-  .hub-app.is-core .app-ico { width: 40px; height: 40px; }
+  .case-hub .case-more { order: 6; margin-top: 22px; }
+  .case-hub .case-foot { order: 7; margin-top: 22px; }
+  .case-hub .hub-map { order: 4; margin-top: 22px; max-width: 420px; aspect-ratio: 1; }
+  .hub-chip { width: 46px; height: 46px; border-radius: 13px; }
+  .hub-chip .app-ico { width: 22px; height: 22px; }
+  .hub-app.is-core .hub-chip { width: 56px; height: 56px; border-radius: 16px; }
+  .hub-app.is-core .app-ico { width: 28px; height: 28px; }
   .hub-name { font-size: 0.72rem; }
-  .hub-app span.app-state { display: inline-flex; font-size: 0.58rem; padding: 1px 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-app *, .dc-logo * { animation: none !important; }

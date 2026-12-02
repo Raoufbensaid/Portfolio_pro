@@ -73,7 +73,7 @@ Three.js 0.169, chargée après le texte, canevas transparent par-dessus le fond
 
 - **Plan 1 :** quatre modules en verre (Web, Mobile, Logiciel, Analyse) tournent en orbite autour d'un socle chromé. Verre transmissif, irisé, dispersion sur ordinateur ; teintes `peri`, `clay`, gris, braise.
 - **Plan 2 :** les modules plongent en arc et s'emboîtent ; une onde braise part à chaque arrivée, une grille s'allume dans la plaque de verre fumé, des paquets circulent depuis le cœur.
-- **Plan 3 :** Analyse monte, ses barres sortent du verre aux hauteurs 4, 2 et 5 (les repères affichés à côté).
+- **Plan 3 :** Analyse monte, ses barres sortent du verre aux hauteurs 1, 1 et 15 (le compte des applications affiché à côté).
 - Le curseur incline la caméra avec un ressort et déplace une lumière sur le chrome ; un module se soulève au survol ou au toucher.
 - L'objet laisse la place au texte : à droite, à gauche, à droite sur ordinateur ; en bas puis en haut sur téléphone.
 
@@ -89,6 +89,7 @@ Three.js 0.169, chargée après le texte, canevas transparent par-dessus le fond
 - **Bouton** (`.btn`, `.btn-primary`, `.btn-glass`) : 50 px, marge 0 24 px, rayon 14 px, libellé 15 px en 500. Principal ardoise + texte blanc, ombre `block-primary` ; clair blanc + ombre `block-low` et filet `line`. Au clic `translateY(4px)` et tranche écrasée, 140 ms. Une seule action principale par écran.
 - **Pastille de disponibilité** (`.avail`) : fond `ok-bg`, texte `ok-ink` 14 px en 500, tranche 2 px `ok-edge`, point 8 px `ok-dot` avec halo 3 px, forme pilule.
 - **Pastille-cube** (`.chip-peri`, `.chip-clay`, `.chip-white`, `.chip-ember`) : carré 22 px, rayon 6 px, tranche décalée de 3 px. Relie une ligne de texte à un module 3D : Web, Mobile, Logiciel et API, Analyse.
+- **Schéma Ra Pilot** (`.hub-app`) : 15 touches en grille 5 × 3, Ra Pilot au centre, toutes reliées à lui. Chaque touche prend la couleur (`--c`), la tranche (`--ce`) et l'encre (`--ci`) de son app, avec son icône Lucide (trait 1,75 px) ; valeurs du catalogue `packages/shared/apps` du dépôt ra-pilot. Touche choisie : enfoncée, anneau `clay-edge`.
 - **Élément du tableau des outils** (`.el` + `.c-lang|web|back|data|ops|ia`) : carré, rayon 14 px, tranche 5 px de la couleur `-edge`, numéro, symbole de deux lettres, nom, logo Simple Icons 16 px. Six familles, 60 outils ; 5 colonnes et familles repliables sous 560 px.
 
 ## Valeurs

@@ -101,13 +101,14 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     .to('.scroll-cue', { autoAlpha: 0, duration: 0.03 }, 0.04)
     .fromTo('.frame-2', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 0.28)
     .from('.frame-2 .line-inner', { yPercent: 110, stagger: 0.015 }, 0.28)
-    .from('.frame-2 .crafts li', { autoAlpha: 0, x: 40, stagger: 0.012 }, 0.31)
+    // Tout est posé avant 0.4, l'endroit où l'écran 2 se cale.
+    .from('.frame-2 .crafts li', { autoAlpha: 0, x: 40, duration: 0.06, stagger: 0.01 }, 0.29)
     .to('.frame-2', { autoAlpha: 0, y: -60 }, 0.5)
     .fromTo('.frame-3', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 0.76)
     .from('.frame-3 .line-inner', { yPercent: 110, stagger: 0.015 }, 0.76)
     .to({}, { duration: 0.12 }, 0.88);
 
-  // Les repères comptent une fois, à l'arrivée du plan 3.
+  // Les applications se comptent une fois, à l'arrivée du plan 3.
   const counts = gsap.utils.toArray('.frame-3 .count');
   ScrollTrigger.create({
     trigger: stage, start: () => `top+=${(stage.offsetHeight - innerHeight) * 0.78} top`,

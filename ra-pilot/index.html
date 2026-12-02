@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ra Pilot, étude de cas · Abderraouf Bensaid</title>
+  <meta name="description" content="Ra Pilot : un portail et 14 applications de gestion avec un seul compte. But, fonctionnalités de chaque app, langages, architecture, sécurité et tests." />
+  <link rel="canonical" href="https://raouf-bensaid.vercel.app/ra-pilot/" />
+  <meta name="theme-color" content="#EEF0F4" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Ra Pilot, 15 applications de gestion, un seul compte" />
+  <meta property="og:description" content="But, fonctionnalités, langages, architecture, sécurité et tests." />
+  <meta property="og:url" content="https://raouf-bensaid.vercel.app/ra-pilot/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EEF0F4'/%3E%3Cpath d='M12 10l-5 6 5 6M20 10l5 6-5 6' fill='none' stroke='%23FF7A50' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" href="/fonts/space-grotesk-300.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="/fonts/space-grotesk-400.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/ra-pilot.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top is-scrolled">
+    <div class="wrap top-inner">
+      <a class="brand" href="/" aria-label="Abderraouf Bensaid, accueil"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" /></svg></span><span class="brand-full">Abderraouf Bensaid</span></a>
+      <nav class="nav" aria-label="Navigation principale"><a class="link" href="/#travaux">Réalisations</a><a class="link" href="/#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap rp">
+    <div class="rp-hero">
+      <div>
+        <h1 class="display">Ra Pilot</h1>
+        <p class="lead">Un portail et 14 applications de gestion, reliés par un seul compte. Chaque app fait un métier ; ensemble, elles évitent de saisir deux fois la même information.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://ra-pilot.pages.dev/" target="_blank" rel="noopener">Ouvrir Ra Pilot<span class="sr-only"> (nouvel onglet)</span></a>
+          <a class="btn btn-light" href="https://github.com/Raoufbensaid/ra-pilot" target="_blank" rel="noopener">Voir le code<span class="sr-only"> (nouvel onglet)</span></a>
+        </div>
+        <dl class="rp-dl"><div><dt>Type</dt><dd>Projet personnel</dd></div><div><dt>Plateformes</dt><dd>Web en ligne ; code commun pour iPhone et Android</dd></div><div><dt>Langues</dt><dd>Français et anglais</dd></div><div><dt>Budget</dt><dd>0 €, outils open source ou en offre gratuite</dd></div></dl>
+      </div>
+      <nav class="rp-board" aria-label="Aller à une application">
+        <a href="#budget"><span class="rp-key"  style="--c:#BDEBDC;--ce:#86D3BA;--ci:#0B6B52"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span>Budget</span></a>
+        <a href="#devis"><span class="rp-key"  style="--c:#FFE3A3;--ce:#F2C766;--ci:#7A5200"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Devis</span></a>
+        <a href="#sign"><span class="rp-key"  style="--c:#B4C3FF;--ce:#8EA2F0;--ci:#2F47C4"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></svg></span><span>Sign</span></a>
+        <a href="#crm"><span class="rp-key"  style="--c:#FFB59C;--ce:#EE9478;--ci:#A63A12"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span><span>CRM</span></a>
+        <a href="#project"><span class="rp-key"  style="--c:#D7C8FF;--ce:#B8A2F2;--ci:#4A2AA8"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg></span><span>Project</span></a>
+        <a href="#time"><span class="rp-key"  style="--c:#A8DCF5;--ce:#74C0E6;--ci:#0B5579"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span>Time</span></a>
+        <a href="#planning"><span class="rp-key"  style="--c:#FFC8DD;--ce:#F3A0C1;--ci:#93204F"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/><path d="M17 13h-6"/><path d="M13 17H7"/><path d="M7 13h.01"/><path d="M17 17h.01"/></svg></span><span>Planning</span></a>
+        <a href="#pilot"><span class="rp-key"  style="--c:#2A2F3D;--ce:#141822;--ci:#FFFFFF"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span><span>Pilot</span></a>
+        <a href="#rh"><span class="rp-key"  style="--c:#C9D3E6;--ce:#A2B1CF;--ci:#2E3F66"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19a4 4 0 00-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><span>RH</span></a>
+        <a href="#expense"><span class="rp-key"  style="--c:#D9EDA5;--ce:#B8D66E;--ci:#3F5708"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span><span>Expense</span></a>
+        <a href="#stock"><span class="rp-key"  style="--c:#EAD9C0;--ce:#D2B993;--ci:#5E3F14"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span><span>Stock</span></a>
+        <a href="#achats"><span class="rp-key"  style="--c:#F3C6F0;--ce:#E09ADB;--ci:#7A2475"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg></span><span>Achats</span></a>
+        <a href="#docs"><span class="rp-key"  style="--c:#DCDAD3;--ce:#BDB9AE;--ci:#45423A"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span><span>Docs</span></a>
+        <a href="#support"><span class="rp-key"  style="--c:#A7E5E0;--ce:#6FCFC7;--ci:#0A5B56"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span><span>Support</span></a>
+        <a href="#flow"><span class="rp-key"  style="--c:#FFB8BE;--ce:#F08891;--ci:#8E1724"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span><span>Flow</span></a>
+      </nav>
+    </div>
+    <div class="rp-body">
+      <nav class="rp-toc" aria-label="Sommaire"><ol><li><a href="#but">But</a></li><li><a href="#role">Mon rôle</a></li><li><a href="#apps">Les 15 applications</a></li><li><a href="#liens">Liens entre les apps</a></li><li><a href="#langages">Langages et outils</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#securite">Sécurité</a></li><li><a href="#qualite">Méthode et tests</a></li><li><a href="#defis">Problèmes résolus</a></li><li><a href="#etat">État actuel</a></li></ol></nav>
+      <div class="rp-main">
+      <section class="rp-sec" id="but" aria-labelledby="but-t">
+        <h2 id="but-t">But</h2>
+        <p>Gérer une activité demande souvent un outil pour les devis, un autre pour les heures, un tableur pour le stock et des copier-coller entre les trois. Ra Pilot réunit ces métiers derrière une seule connexion.</p>
+        <p>Trois choix guident le produit : une app par métier, pour rester simple ; des données séparées, pour rester sûr ; et un coût de 0 €, sans API payante. Les fonctions de classement et d'analyse reposent sur des règles écrites et testées.</p>
+      </section>
+      <section class="rp-sec" id="role" aria-labelledby="role-t">
+        <h2 id="role-t">Mon rôle</h2>
+        <p>Je porte le projet, je conçois le produit et je le pilote.</p>
+        <ul class="feats"><li>Définir les besoins, les parcours et les règles métier de chaque app</li><li>Fixer le cadre de sécurité et la contrainte de budget</li><li>Découper le travail en lots et arbitrer les priorités</li><li>Tester dans le navigateur et sur iPhone, signaler les défauts</li><li>Donner l'accord avant les mises en production</li></ul>
+      </section>
+      <section class="rp-sec" id="apps" aria-labelledby="apps-t">
+        <h2 id="apps-t">Les 15 applications</h2>
+        <p>Pour chacune : à quoi elle sert et ce qu'elle sait faire. Toutes sont en ligne.</p>
+        <h3 class="rp-group">Le portail</h3>
+        <article class="rp-app" id="pilot">
+          <span class="rp-key" aria-hidden="true" style="--c:#2A2F3D;--ce:#141822;--ci:#FFFFFF"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Pilot</h4><p>Retrouver toutes ses apps, ses chiffres et ce qu'il reste à faire au même endroit.</p><a class="link" href="https://ra-pilot.pages.dev/" target="_blank" rel="noopener">Ouvrir Ra Pilot<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Accueil avec actions rapides et liste « À traiter »</li><li>Une page de chiffres par app</li><li>Analytics : comparaison à la période précédente, points à retenir, questions sur ses chiffres, export CSV</li><li>Activation d'une app avec code par e-mail ou mot de passe</li><li>Réglages : pseudo, langue, apps activées</li></ul>
+        </article>
+        <h3 class="rp-group">Argent et clients</h3>
+        <article class="rp-app" id="budget">
+          <span class="rp-key" aria-hidden="true" style="--c:#BDEBDC;--ce:#86D3BA;--ci:#0B6B52"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Budget</h4><p>Suivre ses dépenses sans tableur, seul ou en groupe.</p><a class="link" href="https://ra-pilot.pages.dev/budget/" target="_blank" rel="noopener">Ouvrir Ra Budget<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Saisie dictée ou écrite : « une baguette à 1,20 chez Paul »</li><li>Bilan du mois, catégories, comparaison et tendance sur six mois</li><li>Teams : dépenses partagées, validations et discussion en temps réel</li><li>Lecture des tickets sur l'appareil</li><li>Calcul de qui doit quoi à qui et confirmation des remboursements</li></ul>
+        </article>
+        <article class="rp-app" id="devis">
+          <span class="rp-key" aria-hidden="true" style="--c:#FFE3A3;--ce:#F2C766;--ci:#7A5200"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Devis</h4><p>Envoyer un devis et obtenir la réponse du client en ligne.</p><a class="link" href="https://ra-pilot.pages.dev/devis/" target="_blank" rel="noopener">Ouvrir Ra Devis<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Fiche entreprise, clients, devis et lignes</li><li>Lien public, acceptation en ligne sans compte</li><li>Un devis accepté peut sortir du stock ou devenir une demande d'achat</li></ul>
+        </article>
+        <article class="rp-app" id="sign">
+          <span class="rp-key" aria-hidden="true" style="--c:#B4C3FF;--ce:#8EA2F0;--ci:#2F47C4"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Sign</h4><p>Faire signer un PDF à distance, avec une preuve.</p><a class="link" href="https://ra-pilot.pages.dev/sign/" target="_blank" rel="noopener">Ouvrir Ra Sign<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Demande avec message et date limite</li><li>Page publique : lecture, accord, nom et signature dessinée, ou refus motivé</li><li>Preuve : date, adresse IP, navigateur, empreinte SHA-256</li><li>Certificat imprimable et suivi des demandes</li></ul>
+        </article>
+        <article class="rp-app" id="crm">
+          <span class="rp-key" aria-hidden="true" style="--c:#FFB59C;--ce:#EE9478;--ci:#A63A12"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+          <div class="rp-app-head"><h4>Ra CRM</h4><p>Ne perdre aucun contact ni aucune affaire.</p><a class="link" href="https://ra-pilot.pages.dev/crm/" target="_blank" rel="noopener">Ouvrir Ra CRM<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Contacts avec statut, recherche et fiche complète</li><li>Journal des appels, e-mails, rendez-vous et notes</li><li>Tâches du jour, en retard et à venir</li><li>Affaires par étape, avec le total de chaque étape</li></ul>
+        </article>
+        <article class="rp-app" id="support">
+          <span class="rp-key" aria-hidden="true" style="--c:#A7E5E0;--ce:#6FCFC7;--ci:#0A5B56"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Support</h4><p>Répondre aux clients dans les délais.</p><a class="link" href="https://ra-pilot.pages.dev/support/" target="_blank" rel="noopener">Ouvrir Ra Support<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Boîte de réception, notes internes et réponses types</li><li>Classement automatique par règles</li><li>Délais de réponse (SLA) et satisfaction</li><li>Base de connaissances, formulaire et suivi publics</li></ul>
+        </article>
+        <h3 class="rp-group">Équipe</h3>
+        <article class="rp-app" id="time">
+          <span class="rp-key" aria-hidden="true" style="--c:#A8DCF5;--ce:#74C0E6;--ci:#0B5579"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Time</h4><p>Compter les heures sans discussion.</p><a class="link" href="https://ra-pilot.pages.dev/time/" target="_blank" rel="noopener">Ouvrir Ra Time<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Pointage : arrivée, pause, départ</li><li>Corrections, horaires et absences</li><li>Feuilles de la semaine envoyées puis validées</li><li>Heures supplémentaires et rapports</li></ul>
+        </article>
+        <article class="rp-app" id="planning">
+          <span class="rp-key" aria-hidden="true" style="--c:#FFC8DD;--ce:#F3A0C1;--ci:#93204F"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/><path d="M17 13h-6"/><path d="M13 17H7"/><path d="M7 13h.01"/><path d="M17 17h.01"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Planning</h4><p>Organiser l'équipe sans conflit de créneaux.</p><a class="link" href="https://ra-pilot.pages.dev/planning/" target="_blank" rel="noopener">Ouvrir Ra Planning<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Vue en grille ou en agenda</li><li>Copie de semaine et publication</li><li>Indisponibilités et échanges de créneaux</li><li>Comparaison entre le prévu et le pointé</li></ul>
+        </article>
+        <article class="rp-app" id="rh">
+          <span class="rp-key" aria-hidden="true" style="--c:#C9D3E6;--ce:#A2B1CF;--ci:#2E3F66"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19a4 4 0 00-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span>
+          <div class="rp-app-head"><h4>Ra RH</h4><p>Tenir les dossiers des salariés au même endroit.</p><a class="link" href="https://ra-pilot.pages.dev/rh/" target="_blank" rel="noopener">Ouvrir Ra RH<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Fiches à champs sensibles filtrés, contrats</li><li>Soldes et demandes de congés, jours fériés français inclus</li><li>Entretiens, compétences et formations</li><li>Tâches d'arrivée et de départ</li></ul>
+        </article>
+        <article class="rp-app" id="expense">
+          <span class="rp-key" aria-hidden="true" style="--c:#D9EDA5;--ce:#B8D66E;--ci:#3F5708"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Expense</h4><p>Passer du ticket au remboursement.</p><a class="link" href="https://ra-pilot.pages.dev/expense/" target="_blank" rel="noopener">Ouvrir Ra Expense<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Photo et lecture du ticket, à relire avant l'envoi</li><li>Kilomètres calculés par la base, plafonds</li><li>Validation par le manager et remboursement</li><li>Export comptable CSV</li></ul>
+        </article>
+        <h3 class="rp-group">Opérations</h3>
+        <article class="rp-app" id="stock">
+          <span class="rp-key" aria-hidden="true" style="--c:#EAD9C0;--ce:#D2B993;--ci:#5E3F14"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Stock</h4><p>Savoir ce qu'il reste, où, et à quel coût.</p><a class="link" href="https://ra-pilot.pages.dev/stock/" target="_blank" rel="noopener">Ouvrir Ra Stock<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Entrepôts, produits et mouvements</li><li>Coût moyen pondéré</li><li>Alertes de stock bas et inventaires</li><li>Lecture de codes-barres</li></ul>
+        </article>
+        <article class="rp-app" id="achats">
+          <span class="rp-key" aria-hidden="true" style="--c:#F3C6F0;--ce:#E09ADB;--ci:#7A2475"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Achats</h4><p>Maîtriser les achats, de la demande à la facture.</p><a class="link" href="https://ra-pilot.pages.dev/achats/" target="_blank" rel="noopener">Ouvrir Ra Achats<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Fournisseurs et demandes avec seuil de validation</li><li>Offres comparées et bons de commande</li><li>Réception avec entrée en stock</li><li>Rapprochement des factures et budgets</li></ul>
+        </article>
+        <article class="rp-app" id="docs">
+          <span class="rp-key" aria-hidden="true" style="--c:#DCDAD3;--ce:#BDB9AE;--ci:#45423A"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Docs</h4><p>Classer et partager les documents.</p><a class="link" href="https://ra-pilot.pages.dev/docs/" target="_blank" rel="noopener">Ouvrir Ra Docs<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Dossiers, versions et aperçu</li><li>Visibilité et durée de conservation</li><li>Liens de partage limités</li><li>Import des PDF signés dans Ra Sign</li></ul>
+        </article>
+        <article class="rp-app" id="project">
+          <span class="rp-key" aria-hidden="true" style="--c:#D7C8FF;--ce:#B8A2F2;--ci:#4A2AA8"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Project</h4><p>Mener un projet, des tâches au budget.</p><a class="link" href="https://ra-pilot.pages.dev/project/" target="_blank" rel="noopener">Ouvrir Ra Project<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>Kanban, liste, calendrier et Gantt</li><li>Sous-tâches, jalons et dépendances sans boucle</li><li>Commentaires et temps passé</li><li>Budget consommé et rapports</li></ul>
+        </article>
+        <h3 class="rp-group">Automatisation</h3>
+        <article class="rp-app" id="flow">
+          <span class="rp-key" aria-hidden="true" style="--c:#FFB8BE;--ce:#F08891;--ci:#8E1724"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span>
+          <div class="rp-app-head"><h4>Ra Flow</h4><p>Faire travailler les apps entre elles.</p><a class="link" href="https://ra-pilot.pages.dev/flow/" target="_blank" rel="noopener">Ouvrir Ra Flow<span class="sr-only"> (nouvel onglet)</span></a></div>
+          <ul class="feats"><li>18 déclencheurs venus des autres apps</li><li>Conditions, attentes et validations</li><li>Notifications, création de tâches et de demandes</li><li>Modèles et historique détaillé</li></ul>
+        </article>
+      </section>
+      <section class="rp-sec" id="liens" aria-labelledby="liens-t">
+        <h2 id="liens-t">Liens entre les apps</h2>
+        <p>Une app ne lit jamais librement les données d'une autre. Elle passe par une fonction passerelle nommée et autorisée.</p>
+        <ul class="rp-flows"><li><span class="rp-pair" aria-hidden="true"><span class="rp-key"  style="--c:#C9D3E6;--ce:#A2B1CF;--ci:#2E3F66"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19a4 4 0 00-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><i></i><span class="rp-key"  style="--c:#A8DCF5;--ce:#74C0E6;--ci:#0B5579"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span></span><div><b>Ra RH et Ra Time</b><p>Un congé accepté devient une absence, visible dans Ra Planning.</p></div></li><li><span class="rp-pair" aria-hidden="true"><span class="rp-key"  style="--c:#FFC8DD;--ce:#F3A0C1;--ci:#93204F"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/><path d="M17 13h-6"/><path d="M13 17H7"/><path d="M7 13h.01"/><path d="M17 17h.01"/></svg></span><i></i><span class="rp-key"  style="--c:#A8DCF5;--ce:#74C0E6;--ci:#0B5579"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span></span><div><b>Ra Planning et Ra Time</b><p>Le planning prévu se compare aux heures pointées.</p></div></li><li><span class="rp-pair" aria-hidden="true"><span class="rp-key"  style="--c:#F3C6F0;--ce:#E09ADB;--ci:#7A2475"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg></span><i></i><span class="rp-key"  style="--c:#EAD9C0;--ce:#D2B993;--ci:#5E3F14"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span></span><div><b>Ra Achats et Ra Stock</b><p>Une commande reçue entre en stock. Un stock bas propose un réassort.</p></div></li><li><span class="rp-pair" aria-hidden="true"><span class="rp-key"  style="--c:#FFE3A3;--ce:#F2C766;--ci:#7A5200"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><i></i><span class="rp-key"  style="--c:#EAD9C0;--ce:#D2B993;--ci:#5E3F14"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg></span></span><div><b>Ra Devis et Ra Stock</b><p>Un devis accepté peut sortir les produits du stock ou devenir une demande d'achat.</p></div></li><li><span class="rp-pair" aria-hidden="true"><span class="rp-key"  style="--c:#FFB59C;--ce:#EE9478;--ci:#A63A12"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span><i></i><span class="rp-key"  style="--c:#D7C8FF;--ce:#B8A2F2;--ci:#4A2AA8"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg></span></span><div><b>Ra CRM et Ra Project</b><p>Une affaire gagnée peut devenir un projet.</p></div></li><li><span class="rp-pair" aria-hidden="true"><span class="rp-key"  style="--c:#A7E5E0;--ce:#6FCFC7;--ci:#0A5B56"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span><i></i><span class="rp-key"  style="--c:#FFB59C;--ce:#EE9478;--ci:#A63A12"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span></span><div><b>Ra Support et Ra CRM</b><p>La personne qui demande de l'aide peut rejoindre les contacts.</p></div></li><li><span class="rp-pair" aria-hidden="true"><span class="rp-key"  style="--c:#B4C3FF;--ce:#8EA2F0;--ci:#2F47C4"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></svg></span><i></i><span class="rp-key"  style="--c:#DCDAD3;--ce:#BDB9AE;--ci:#45423A"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span></span><div><b>Ra Sign et Ra Docs</b><p>Les PDF signés s'importent dans les documents.</p></div></li><li><span class="rp-pair" aria-hidden="true"><span class="rp-key"  style="--c:#D9EDA5;--ce:#B8D66E;--ci:#3F5708"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></span><i></i><span class="rp-key"  style="--c:#C9D3E6;--ce:#A2B1CF;--ci:#2E3F66"><svg class="app-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 19a4 4 0 00-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span></span><div><b>Ra Expense et Ra RH</b><p>La note de frais part au manager indiqué dans la fiche RH.</p></div></li></ul>
+        <p>Les apps publient aussi des événements, auxquels Ra Flow peut réagir.</p>
+      </section>
+      <section class="rp-sec" id="langages" aria-labelledby="langages-t">
+        <h2 id="langages-t">Langages et outils</h2>
+        <dl class="rp-dl"><div><dt>TypeScript</dt><dd>Les 15 apps, les paquets partagés et les fonctions serveur. Environ 52 000 lignes, tests compris.</dd></div><div><dt>SQL et PL/pgSQL</dt><dd>Tables, droits d'accès, fonctions métier, migrations et tests. Environ 19 500 lignes.</dd></div><div><dt>JavaScript (Node.js)</dt><dd>Scripts d'outillage : assemblage du site, création d'une app, répétition des migrations.</dd></div><div><dt>HTML et CSS</dt><dd>Modèles d'e-mails et pages web.</dd></div></dl>
+        <h3 class="rp-group">Outils</h3>
+        <dl class="rp-dl"><div><dt>Interface</dt><dd>React 19, React Native 0.88, React Native Web, Expo SDK 58, Expo Router, TanStack Query, i18next, Reanimated, Lucide</dd></div><div><dt>Mobile</dt><dd>Appareil photo, choix d'images et de documents, fichiers et WebView avec Expo</dd></div><div><dt>Lecture des tickets</dt><dd>Tesseract.js, sur l'appareil</dd></div><div><dt>Back-end</dt><dd>Supabase : PostgreSQL, Auth, Realtime, Storage, Edge Functions ; pg_net</dd></div><div><dt>E-mails</dt><dd>Brevo</dd></div><div><dt>Hébergement</dt><dd>Cloudflare Pages, Wrangler</dd></div><div><dt>Qualité</dt><dd>Vitest, tests SQL, Biome, vérification des types</dd></div><div><dt>Livraison</dt><dd>GitHub Actions, pnpm, Turborepo, Git</dd></div></dl>
+      </section>
+      <section class="rp-sec" id="architecture" aria-labelledby="architecture-t">
+        <h2 id="architecture-t">Architecture</h2>
+        <ol class="rp-layers">
+          <li><b>Navigateur ou Expo Go</b><span>La session est partagée entre les apps sur le web</span></li>
+          <li><b>Cloudflare Pages</b><span>Un seul site, une adresse par app</span></li>
+          <li><b>15 apps Expo</b><span>Chacune indépendante, aucune ne dépend du code d'une autre</span></li>
+          <li><b>Paquets partagés</b><span>Design, connexion, langues, catalogue d'apps, analytics et logique métier testée à part</span></li>
+          <li><b>Supabase</b><span>Un compte, 15 schémas PostgreSQL séparés, 100 tables, 396 fonctions, 46 migrations</span></li>
+          <li><b>Fonctions Edge</b><span>Envoi des e-mails et liens de partage des documents</span></li>
+        </ol>
+        <p>Dix apps fonctionnent en organisation, avec les rôles membre, manager et admin, des équipes, des notifications et un journal d'audit. Budget, Devis, Sign et CRM restent rattachées au compte personnel.</p>
+      </section>
+      <section class="rp-sec" id="securite" aria-labelledby="securite-t">
+        <h2 id="securite-t">Sécurité</h2>
+        <ul class="feats"><li>Row Level Security sur les 100 tables : la base vérifie elle-même les droits</li><li>Écritures par des fonctions contrôlées, jamais en direct</li><li>Liste des fonctions ouvertes figée par un test SQL : toute ouverture est volontaire</li><li>Liens publics par jeton, dont la base ne garde que l'empreinte</li><li>Code ou mot de passe redemandé pour activer une app</li><li>Fichiers dans des espaces privés, secrets hors du code</li></ul>
+      </section>
+      <section class="rp-sec" id="qualite" aria-labelledby="qualite-t">
+        <h2 id="qualite-t">Méthode et tests</h2>
+        <ol class="rp-steps">
+          <li><b>Cadrer</b> Le besoin, les questions métier, une conception écrite, puis un plan par lots.</li>
+          <li><b>Tester d'abord</b> Le test échoue, puis la correction le fait passer.</li>
+          <li><b>Répéter les migrations</b> Elles sont jouées sur la vraie base dans une transaction annulée.</li>
+          <li><b>Vérifier à chaque envoi</b> Format, types, tests et construction du site.</li>
+          <li><b>Publier</b> La mise en ligne est automatique quand les vérifications passent.</li>
+          <li><b>Contrôler</b> Dans le navigateur, et sur iPhone pour certaines fonctions.</li>
+        </ol>
+        <p>475 tests unitaires et 28 fichiers de tests SQL couvrent l'ensemble. L'analyseur de phrases de Ra Budget en compte 189 à lui seul.</p>
+      </section>
+      <section class="rp-sec" id="defis" aria-labelledby="defis-t">
+        <h2 id="defis-t">Problèmes résolus</h2>
+        <h3>Passer d'une app à un écosystème</h3>
+        <p>Ra Budget était seule. Ses données ont été déplacées dans leur propre schéma après sauvegarde et répétition, et les anciennes adresses redirigent vers les nouvelles.</p>
+        <h3>Dépasser une limite d'hébergement gratuit</h3>
+        <p>Cloudflare Pages n'appliquait que 100 règles de redirection, il en fallait 170. Chaque page est devenue un vrai fichier : il ne restait que 36 règles.</p>
+        <h3>Trouver les failles avant la production</h3>
+        <p>Les tests et la revue de sécurité ont révélé deux droits trop larges dans Ra Project, sur le statut et le temps des tâches. Les deux ont été corrigés avant la mise en ligne.</p>
+        <h3>Écouter le test sur téléphone</h3>
+        <p>L'essai sur iPhone a montré des messages d'erreur trop vagues et un ticket impossible à rouvrir. Les messages ont été corrigés pour les 10 nouvelles apps et le ticket s'affiche dans l'app.</p>
+      </section>
+      <section class="rp-sec" id="etat" aria-labelledby="etat-t">
+        <h2 id="etat-t">État actuel</h2>
+        <p>Les 15 apps sont en ligne sur le web. Voici ce qui reste à faire ou à savoir.</p>
+        <ul class="feats"><li>Le mobile a été essayé en partie avec Expo Go ; rien n'est publié sur l'App Store ni Google Play</li><li>Ra Sign fournit une signature électronique simple, sans certificat qualifié</li><li>La lecture des tickets est approximative et doit être relue</li><li>Les invitations par e-mail dans les organisations ne sont pas encore branchées</li><li>Les attentes de Ra Flow reprennent au prochain événement, sans tâche planifiée</li></ul>
+        <div class="actions"><a class="btn btn-primary" href="/#contact">Me contacter</a><a class="btn btn-light" href="/#travaux">Voir les autres réalisations</a></div>
+      </section>
+      </div>
+    </div>
+  </main>
+  <footer class="foot wrap"><p class="meta">© 2026 Abderraouf Bensaid</p></footer>
+</body>
+</html>

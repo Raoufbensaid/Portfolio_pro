@@ -6,7 +6,7 @@
   <!--
     Source du CV. Pour régénérer le PDF (Windows, depuis le dossier Portfolio_pro) :
     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="public\CV_BENSAID.pdf" "cv\cv.html"
-    Le CV tient sur une seule page A4 : vérifier après chaque modification.
+    Le CV tient sur deux pages A4 pleines (parcours, puis projets) : vérifier après chaque modification.
   -->
   <style>
     @page { size: A4; margin: 0; }
@@ -69,12 +69,32 @@
     .dipl { color: #111827; font-weight: 700; }
     .school { color: #4B5563; }
 
+    .intro { margin: 3pt 0 4pt; color: #1F2937; line-height: 1.4; }
+    .intro b { color: #156082; }
+
+    /* Deux pages pleines : parcours, puis projets */
+    .page { break-after: page; }
+    .page:last-child { break-after: auto; }
+    .page-1 { font-size: 10.3pt; }
+    .page-1 .row { font-size: 11.4pt; }
+    .page-1 .summary { margin-top: 14pt; padding: 10pt 12pt; }
+    .page-1 h2 { margin: 14pt 0 7pt; font-size: 12pt; }
+    .page-1 .item { margin-bottom: 9pt; }
+    .page-1 li { margin-bottom: 3pt; line-height: 1.4; }
+    .page-1 .sub { margin-top: 8pt; }
+    .page-1 .skills { gap: 6pt 8pt; }
+    .page-2 { font-size: 10.5pt; }
+    .page-2 h2 { margin-top: 0; font-size: 12pt; }
+    .page-2 .row { font-size: 11.2pt; }
+    .page-2 .item { margin: 11pt 0 18pt; }
+    .page-2 li { margin-bottom: 4.4pt; line-height: 1.42; }
+
     .foot-line { margin: 0; line-height: 1.4; }
     .foot-line b { color: #156082; }
   </style>
 </head>
 <body>
-  <div class="page">
+  <div class="page page-1">
 
     <header class="head">
       <h1 class="name">Abderraouf BENSAID</h1>
@@ -121,41 +141,13 @@
       </ul>
     </div>
 
-    <h2>Projets</h2>
-
-    <div class="item">
-      <div class="row"><span class="org">Ra Pilot · Écosystème SaaS, Ra Budget en ligne</span><span class="stack">TypeScript · Expo · Supabase · PostgreSQL</span></div>
-      <ul>
-        <li><b>Conception et pilotage</b> du produit : compte unique, apps indépendantes, budget 0 €.</li>
-        <li>Ra Budget (web, iOS, Android) : saisie en langage naturel, OCR sur l'appareil, dépenses partagées.</li>
-        <li><b>Analyse des données</b> : dépenses par catégorie, comparaison au mois précédent, budget et tendance sur six mois.</li>
-        <li>Monorepo pnpm / Turborepo, PostgreSQL avec <b>Row Level Security</b>, migration sans perte, tests SQL.</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="row"><span class="org">DeliverConnect · Marketplace de livraison web et mobile</span><span class="stack">Node.js · Socket.io · Expo · React</span></div>
-      <ul>
-        <li>API REST Node.js / Express, MongoDB, JWT, paiement <b>Stripe Connect</b> avec tarif au kilomètre.</li>
-        <li><b>Temps réel</b> Socket.io (GPS, chat), app Expo publiée avec EAS Build, dashboard admin React.</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="row"><span class="org">Analyse des ventes e-commerce · Data</span><span class="stack">Python · SQL · FastAPI · Power BI</span></div>
-      <ul>
-        <li>5 tables jointes avec <b>Pandas</b> ; <b>SQL</b> : CA, top produits, segmentation client, taux de retour, régression.</li>
-        <li><b>API FastAPI</b> et <b>dashboard Power BI</b> rafraîchi automatiquement.</li>
-      </ul>
-    </div>
-
     <h2>Compétences</h2>
     <dl class="skills">
       <dt>Langages</dt><dd>Python · SQL · TypeScript · JavaScript · Java · C#</dd>
       <dt>Web &amp; mobile</dt><dd>React · Next.js · Angular · Vue.js · Node.js / Express · FastAPI · Django · Expo (React Native) · API REST · WebSocket</dd>
       <dt>Data</dt><dd>Pandas · NumPy · PostgreSQL · MongoDB · modélisation de données · Power BI · Tableau · Excel</dd>
       <dt>Automatisation</dt><dd>agents et skills · MCP · automatisation de processus métier</dd>
-      <dt>Cloud &amp; DevOps</dt><dd>AWS · Google Cloud · Docker · CI/CD GitHub Actions · Git · Railway · EAS Build · Supabase · Cloudflare Pages</dd>
+      <dt>Cloud &amp; DevOps</dt><dd>AWS · Google Cloud · Docker · CI/CD GitHub Actions · Git · Railway · EAS Build · Supabase · Cloudflare</dd>
       <dt>Méthodes</dt><dd>Agile / Scrum · documentation technique · reporting et datavisualisation</dd>
     </dl>
 
@@ -175,6 +167,57 @@
     <h2>Langues et centres d'intérêt</h2>
     <p class="foot-line"><b>Langues :</b> français, arabe et kabyle (C2) · anglais (B2)</p>
     <p class="foot-line"><b>Centres d'intérêt :</b> judo, course à pied, échecs, podcasts tech</p>
+
+  </div>
+  <div class="page page-2">
+
+    <h2>Projets</h2>
+
+    <div class="item">
+      <div class="row"><span class="org">Ra Pilot · 15 applications de gestion, un seul compte · <a href="https://ra-pilot.pages.dev/">ra-pilot.pages.dev</a></span><span class="stack">Projet personnel</span></div>
+      <p class="intro"><b>But :</b> réunir budget, devis, équipe, stock et projets derrière une seule connexion, sans double saisie.</p>
+      <ul>
+        <li><b>Rôle</b> : conception produit et pilotage ; besoins, règles métier, cadre de sécurité, tests, validation des versions.</li>
+        <li><b>Portail</b> : actions rapides, « À traiter », chiffres par app, Analytics comparé à la période précédente, export CSV.</li>
+        <li><b>Argent et clients</b> : Budget (saisie en langage naturel, bilan mensuel, dépenses partagées et remboursements), Devis (lien public, acceptation en ligne), Sign (signature de PDF, preuve et certificat), CRM (contacts, journal, tâches, affaires par étape), Support (délais de réponse, classement automatique, base de connaissances).</li>
+        <li><b>Équipe</b> : Time (pointage, feuilles validées, heures supplémentaires), Planning (publication, échanges de créneaux, prévu / pointé), RH (fiches, contrats, congés, entretiens, formations), Expense (lecture des tickets, plafonds, validation, remboursement, export comptable).</li>
+        <li><b>Opérations</b> : Stock (coût moyen pondéré, alertes, inventaires, codes-barres), Achats (demandes, offres, commandes, factures rapprochées), Docs (versions, conservation, liens de partage), Project (Kanban, Gantt, dépendances, temps et budget), Flow (18 déclencheurs, conditions, validations).</li>
+        <li><b>Architecture</b> : monorepo pnpm / Turborepo, paquets partagés, un schéma PostgreSQL par app.</li>
+        <li><b>Liens entre les apps</b> : un congé accepté devient une absence, une commande reçue entre en stock, une affaire gagnée peut devenir un projet ; échanges par fonctions passerelles, jamais en accès direct.</li>
+        <li><b>Problème résolu</b> : l'hébergement gratuit limitait le site à 100 règles de redirection, il en fallait 170 ; chaque page est devenue un vrai fichier, et il n'en restait que 36.</li>
+        <li><b>Sécurité</b> : Row Level Security sur les 100 tables, écritures contrôlées, liens publics par jeton.</li>
+        <li><b>Qualité</b> : 475 tests unitaires, 28 fichiers de tests SQL, migrations répétées, CI/CD GitHub Actions ; 0 € de budget.</li>
+        <li><b>Langages et outils</b> : TypeScript, SQL, PL/pgSQL, JavaScript ; React Native, Expo, Supabase, Cloudflare Pages, Vitest.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><span class="org">DeliverConnect · Marketplace de livraison web et mobile · <a href="https://deliver-connect.vercel.app">deliver-connect.vercel.app</a></span><span class="stack">Janv. à mai 2026</span></div>
+      <p class="intro"><b>But :</b> relier des particuliers qui envoient un colis et des livreurs, avec suivi, discussion et paiement dans la même app.</p>
+      <ul>
+        <li><b>API REST</b> Node.js / Express et MongoDB Atlas (sept modèles Mongoose), authentification JWT et bcrypt.</li>
+        <li><b>Données</b> : utilisateurs, colis, livraisons, traces GPS, paiements, avis et messages.</li>
+        <li><b>Parcours complet</b> : publication du colis en cinq étapes, photo à la prise en charge, remise contre un code, avis noté.</li>
+        <li><b>Temps réel</b> Socket.io : position du livreur et chat ; carte Leaflet / OpenStreetMap, traces GPX, notifications push et SMS.</li>
+        <li><b>Paiement</b> Stripe Connect : tarif au kilomètre calculé avec OpenRouteService, 80 % reversés au livreur.</li>
+        <li><b>Dashboard admin</b> React / Recharts : livraisons, revenus, utilisateurs, avis et messages.</li>
+        <li><b>Mise en ligne</b> : backend sur Railway, app Expo publiée avec EAS Build et mises à jour à distance (OTA).</li>
+        <li><b>Outils</b> : Node.js, Express, MongoDB, React, Expo (React Native), Socket.io, Stripe Connect.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><span class="org">Analyse des ventes e-commerce · Data</span><span class="stack">Janv. à juin 2026</span></div>
+      <p class="intro"><b>But :</b> comprendre ce qui fait varier le chiffre d'affaires d'une boutique en ligne, dans un dashboard qui se met à jour seul.</p>
+      <ul>
+        <li><b>Préparation</b> : nettoyage et jointure de cinq tables (commandes, clients, produits, paiements, retours), Pandas et NumPy.</li>
+        <li><b>Analyses SQL</b> : évolution du CA, top produits, répartition régionale, panier moyen, retours, promotions.</li>
+        <li><b>Modèles</b> : segmentation client et prévision par régression.</li>
+        <li><b>API FastAPI</b> : CA mensuel, top produits et alertes d'anomalies, sans export manuel.</li>
+        <li><b>Dashboard Power BI</b> filtrable par période, catégorie et région, avec une synthèse de recommandations.</li>
+        <li><b>Langages et outils</b> : Python, SQL ; Pandas, NumPy, FastAPI, Power BI.</li>
+      </ul>
+    </div>
 
   </div>
 </body>
