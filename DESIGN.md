@@ -73,7 +73,7 @@ Three.js 0.169, chargée après le texte, canevas transparent par-dessus le fond
 
 - **Plan 1 :** quatre modules en verre (Web, Mobile, Logiciel, Analyse) tournent en orbite autour d'un socle chromé. Verre transmissif, irisé, dispersion sur ordinateur ; teintes `peri`, `clay`, gris, braise.
 - **Plan 2 :** les modules plongent en arc et s'emboîtent ; une onde braise part à chaque arrivée, une grille s'allume dans la plaque de verre fumé, des paquets circulent depuis le cœur.
-- **Plan 3 :** Analyse monte, ses barres sortent du verre aux hauteurs 1, 1 et 15 (le compte des applications affiché à côté).
+- **Plan 3 :** l'objet s'efface, les 18 applications se posent en touches (`.tray`, `.key`) : le plateau Ra Pilot (15), puis UNIRA, DeliverConnect et Flying For You. Chaque touche ouvre son étude de cas.
 - Le curseur incline la caméra avec un ressort et déplace une lumière sur le chrome ; un module se soulève au survol ou au toucher.
 - L'objet laisse la place au texte : à droite, à gauche, à droite sur ordinateur ; en bas puis en haut sur téléphone.
 

@@ -13,6 +13,16 @@ const stage = document.getElementById('intro');
 const canvas = document.getElementById('webgl');
 let iso = null;
 let stageP = 0, stageOn = true;
+// L'objet s'est effacé avant le plan 3 : inutile de le calculer ensuite.
+// L'opacité suit la progression dans les deux sens ; à 1, le CSS reprend la main.
+const syncScene = () => {
+  const fade = framesTl ? Math.min(1, Math.max(0, 1 - (stageP - 0.56) / 0.16)) : 1;
+  if (framesTl) {
+    canvas.style.opacity = fade < 1 ? fade.toFixed(3) : '';
+    canvas.style.transition = fade < 1 ? 'none' : '';
+  }
+  if (iso) iso.setActive(stageOn && fade > 0);
+};
 // Quand les plans sont animés, la scène 3D lit la même progression que le texte :
 // les blocs ne peuvent plus être en avance ou en retard sur le plan affiché.
 let framesTl = null;
@@ -25,7 +35,7 @@ if (hasWebGL()) {
     iso = mod;
     mod.start(canvas);
     mod.setProgress(stageP);
-    mod.setActive(stageOn);
+    syncScene();
     requestAnimationFrame(() => root.classList.add('gl-on'));
   }).catch(() => {});
   if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 500 });
@@ -56,15 +66,11 @@ ScrollTrigger.create({
   onEnterBack: () => { planFrom = 1; },
   onLeaveBack: () => { planFrom = 0; },
 });
-gsap.fromTo(canvas, { autoAlpha: 1 }, {
-  autoAlpha: 0, ease: 'none', immediateRender: false,
-  scrollTrigger: { trigger: stage, start: 'bottom bottom', end: () => `+=${innerHeight * 0.4}`, scrub: true },
-});
 ScrollTrigger.create({
   // Départ « top bottom » : tout en haut de la page, la scène reste active. Avec « top top »,
   // revenir pile en haut la mettait en pause avant que les blocs aient fini de se ranger.
   trigger: stage, start: 'top bottom', end: () => `bottom+=${innerHeight * 0.4} bottom`,
-  onToggle: (self) => { stageOn = self.isActive; if (iso) iso.setActive(stageOn); },
+  onToggle: (self) => { stageOn = self.isActive; syncScene(); },
 });
 
 // ---- En-tête : fond vitré après l'ouverture, filet de progression ----
@@ -93,20 +99,23 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   const frames = gsap.timeline({
     defaults: { ease: 'sine.inOut', duration: 0.09 },
     scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
-    onUpdate: () => { stageP = frames.progress(); if (iso) iso.setProgress(stageP); },
+    onUpdate: () => { stageP = frames.progress(); if (iso) iso.setProgress(stageP); syncScene(); },
   });
   framesTl = frames;
   frames
     .to('.frame-1', { autoAlpha: 0, y: -60 }, 0.16)
-    .to('.scroll-cue', { autoAlpha: 0, duration: 0.03 }, 0.04)
+    .to('.scroll-cue', { autoAlpha: 0, scale: 0, duration: 0.03 }, 0.04)
     .fromTo('.frame-2', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 0.28)
     .from('.frame-2 .line-inner', { yPercent: 110, stagger: 0.015 }, 0.28)
     // Tout est posé avant 0.4, l'endroit où l'écran 2 se cale.
     .from('.frame-2 .crafts li', { autoAlpha: 0, x: 40, duration: 0.06, stagger: 0.01 }, 0.29)
     .to('.frame-2', { autoAlpha: 0, y: -60 }, 0.5)
-    .fromTo('.frame-3', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 0.76)
-    .from('.frame-3 .line-inner', { yPercent: 110, stagger: 0.015 }, 0.76)
-    .to({}, { duration: 0.12 }, 0.88);
+    // L'objet s'est effacé (syncScene), les 18 touches se posent une à une.
+    .fromTo('.frame-3', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 0.7)
+    .from('.frame-3 .line-inner', { yPercent: 110, stagger: 0.015 }, 0.7)
+    .from('.frame-3 .tray', { autoAlpha: 0, y: 40, duration: 0.08, stagger: 0.02 }, 0.73)
+    .from('.frame-3 .key', { scale: 0, duration: 0.07, stagger: 0.007, ease: 'back.out(1.8)' }, 0.77)
+    .to({}, { duration: 0.04 }, 0.96);
 
   // Les applications se comptent une fois, à l'arrivée du plan 3.
   const counts = gsap.utils.toArray('.frame-3 .count');
@@ -132,6 +141,14 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   gsap.to('.timeline', {
     '--fill': 1, ease: 'none',
     scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: 0.5 },
+  });
+});
+
+// Mouvement réduit : pas de plans calés, l'objet s'efface à l'arrivée du plan 3.
+mm.add('(prefers-reduced-motion: reduce)', () => {
+  gsap.fromTo(canvas, { autoAlpha: 1 }, {
+    autoAlpha: 0, ease: 'none', immediateRender: false,
+    scrollTrigger: { trigger: '.frame-3', start: 'top bottom', end: 'top 50%', scrub: true },
   });
 });
 
@@ -178,7 +195,7 @@ if (work) {
   }
 
   const projects = cases.map((kase) => {
-    const project = { kase, nodes: [...kase.querySelectorAll('.snode, .hub-app')] };
+    const project = { kase, nodes: [...kase.querySelectorAll('.snode, .hub-app, .shot')] };
     const details = [...kase.querySelectorAll('.app-detail')];
     project.views = details.length ? details.map((d) => buildView(d, project)) : [buildView(kase, project)];
     project.buttons = [...kase.querySelectorAll('.hub-app')];
@@ -286,6 +303,18 @@ if (work) {
       selectProject(to, { focus: true });
     });
   });
+
+  // Les touches du plan 3 ouvrent l'étude de cas (et l'app de Ra Pilot) correspondante.
+  document.querySelectorAll('a[data-case]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    auto = false; stopTimer();
+    const i = cases.findIndex((c) => c.id === `case-${a.dataset.case}`);
+    selectProject(i, { animate: false });
+    const k = projects[i].views.findIndex((v) => v.root.dataset.app === a.dataset.open);
+    if (a.dataset.open && k >= 0) selectView(projects[i], k, false);
+    // Après le recalcul des repères de défilement, sinon la page revient au plan 3.
+    requestAnimationFrame(() => { work.scrollIntoView({ block: 'start' }); tabs[i].focus({ preventScroll: true }); });
+  }));
 
   const panels = work.querySelector('.work-panels');
   panels.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; hover = true; if (timer) timer.pause(); });

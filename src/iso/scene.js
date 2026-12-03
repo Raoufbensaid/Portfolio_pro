@@ -1,7 +1,7 @@
 // Ouverture en verre et chrome. Plan 1 : quatre modules en verre (Web, Mobile, Logiciel,
 // Analyse) tournent en orbite autour d'un socle chromé. Plan 2 : ils plongent et s'emboîtent
 // dans le socle, une onde part à chaque arrivée, des paquets circulent depuis le cœur.
-// Plan 3 : Analyse monte et ses barres sortent du verre (1, 1, 15 : le compte des applications affiché).
+// Puis l'objet s'efface (main.js) : le plan 3 montre les 18 applications.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -16,7 +16,6 @@ const W = {
   turn: [0.2, 0.38],                                // l'ensemble pivote vers le plan 2
   flow: [0.3, 0.4, 0.55, 0.62],                     // paquets visibles autour du plan 2
   toC: [0.5, 0.78],                                 // passage au plan 3
-  bars: (k) => [0.56 + k * 0.05, 0.8 + k * 0.05],
 };
 
 const SURF = { peri: '#9DB0FF', clay: '#FFAF92', grey: '#D5D9E4', ember: '#FF9670' };
@@ -162,18 +161,17 @@ function build() {
         cb.position.set(x, y, 0); inner.add(cb);
       });
     }
-    const bars = [];
     if (d.key === 'data') {
-      [1, 1, 15].forEach((v, k) => {
-        const b = new THREE.Mesh(new RoundedBoxGeometry(0.18, 1, 0.18, 3, 0.05), k === 2 ? emberSolid : chrome);
-        b.position.set((k - 1) * 0.28, 0, 0); b.userData.v = v; inner.add(b); bars.push(b);
+      [0.2, 0.28, 0.36].forEach((v, k) => {
+        const b = new THREE.Mesh(new RoundedBoxGeometry(0.18, v, 0.18, 3, 0.05), k === 2 ? emberSolid : chrome);
+        b.position.set((k - 1) * 0.28, -H / 2 + 0.07 + v / 2, 0); inner.add(b);
       });
     }
     inner.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     const lab = label(d.text, d.ink, 0.98); lab.position.y = H / 2 + 0.004; g.add(lab);
     world.add(g);
     const r = new THREE.Euler((Math.random() - 0.5) * 0.8, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.6);
-    mods.push({ ...d, g, shell, bars, i, rot0: new THREE.Quaternion().setFromEuler(r), dockV: new THREE.Vector3(...d.dock),
+    mods.push({ ...d, g, shell, i, rot0: new THREE.Quaternion().setFromEuler(r), dockV: new THREE.Vector3(...d.dock),
       phase: Math.random() * 6.28, lift: { x: 0, v: 0 }, landed: false, dock: 0 });
   });
 
@@ -236,14 +234,8 @@ function update(dt) {
     if (e0 < 0.9) m.landed = false;
     spring(m.lift, hovered === m ? 0.36 : 0, 170, 13, dt);
     m.g.position.y += m.lift.x;
-    if (m.key === 'data') m.g.position.y += toC * 0.6; else m.g.position.y -= toC * 0.12;
     m.dock = e0;
   }
-  mods[3].bars.forEach((bar, k) => {
-    const g0 = reduce ? toC : backOut(win(W.bars(k), p));
-    const hgt = 0.28 + Math.max(0, g0) * bar.userData.v * 0.115;
-    bar.scale.y = hgt; bar.position.y = -H / 2 + 0.07 + hgt / 2;
-  });
 
   // Cœur, grille, ondes, liaisons.
   const docked = mods.reduce((s, m) => s + m.dock, 0) / mods.length;
