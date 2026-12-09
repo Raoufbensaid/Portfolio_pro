@@ -1,7 +1,7 @@
 // Ouverture en verre et chrome. Plan 1 : quatre modules en verre (Web, Mobile, Logiciel,
 // Analyse) tournent en orbite autour d'un socle chromé. Plan 2 : ils plongent et s'emboîtent
 // dans le socle, une onde part à chaque arrivée, des paquets circulent depuis le cœur.
-// Puis l'objet s'efface (main.js) : le plan 3 montre les 18 applications.
+// Puis l'objet s'efface (main.js) : le plan 3 montre les 19 applications.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -307,11 +307,16 @@ export async function start(canvas) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setClearColor(0x000000, 0);
+  // Lire le journal de compilation oblige le navigateur à attendre chaque shader :
+  // on le garde en développement seulement.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
 
   await document.fonts.load('500 104px "Space Grotesk"').catch(() => {});
   build();
   resize();
   prog.x = target;
+  // Shaders compilés en arrière-plan avant la première image, au lieu de figer la page.
+  await renderer.compileAsync(scene, camera).catch(() => {});
 
   addEventListener('resize', resize);
   addEventListener('pointermove', (e) => {

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="190" height="190" viewBox="15 15 190 190"
+     fill="none">
+
+  <defs>
+    <linearGradient id="iconGradient" x1="20" y1="190" x2="180" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#087BFF"/>
+      <stop offset="0.5" stop-color="#4934E8"/>
+      <stop offset="1" stop-color="#941BEE"/>
+    </linearGradient>
+
+    <linearGradient id="ribbonGradient" x1="45" y1="170" x2="165" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#42D5FF"/>
+      <stop offset="0.55" stop-color="#7654FF"/>
+      <stop offset="1" stop-color="#D17BFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon background -->
+  <rect x="15" y="15" width="190" height="190"
+        rx="46" fill="url(#iconGradient)"/>
+
+  <!-- Abstract flowing ribbon -->
+  <path d="M37 145
+           C42 105 85 77 139 57
+           C166 47 183 49 188 63
+           C198 91 169 120 135 137
+           C106 151 85 169 75 188
+           L43 188
+           C35 175 32 160 37 145Z"
+        fill="url(#ribbonGradient)"/>
+
+  <!-- Main white symbol -->
+  <circle cx="133" cy="48" r="15" fill="white"/>
+
+  <path d="M119 77
+           C132 76 147 76 161 76
+           L126 170
+           C120 186 106 192 87 192
+           L73 192
+           L108 94
+           C111 85 114 80 119 77Z"
+        fill="white"/>
+
+</svg>

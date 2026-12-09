@@ -27,19 +27,21 @@ const syncScene = () => {
 // les blocs ne peuvent plus être en avance ou en retard sur le plan affiché.
 let framesTl = null;
 
-function hasWebGL() {
-  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
-}
-if (hasWebGL()) {
-  const load = () => import('./iso/scene.js').then((mod) => {
+// Test sans créer de contexte : en ouvrir un pour rien réveillait le GPU et figeait
+// la page plus d'une seconde avant le premier affichage. Si WebGL échoue quand même,
+// start() lève une erreur et la page reste telle quelle.
+if ('WebGL2RenderingContext' in window) {
+  const load = () => import('./iso/scene.js').then(async (mod) => {
+    await mod.start(canvas);
     iso = mod;
-    mod.start(canvas);
     mod.setProgress(stageP);
     syncScene();
     requestAnimationFrame(() => root.classList.add('gl-on'));
   }).catch(() => {});
-  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 500 });
-  else setTimeout(load, 100);
+  // La 3D attend que la page soit chargée et affichée : le texte apparaît d'abord.
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 800 }) : setTimeout(load, 100));
+  if (document.readyState === 'complete') idle();
+  else addEventListener('load', idle, { once: true });
 }
 
 // L'ouverture pilote la scène ; ensuite la scène s'efface et cesse de calculer.

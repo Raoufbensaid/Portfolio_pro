@@ -192,6 +192,17 @@
     </div>
 
     <div class="item">
+      <div class="row"><span class="org">INORA · Gestion intelligente des factures, web et mobile · <a href="https://inora-factures.vercel.app">inora-factures.vercel.app</a></span><span class="stack">2026 · Projet personnel</span></div>
+      <p class="intro"><b>But :</b> centraliser, lire par IA et analyser les factures d'un foyer ; conception et développement full-stack, en solo.</p>
+      <ul>
+        <li><b>Socle</b> : monorepo TypeScript (Turborepo) ; Next.js 15, React Native / Expo, NestJS, Prisma / PostgreSQL, BullMQ / Redis.</li>
+        <li><b>Pipeline IA</b> : OCR, extraction structurée avec confiance par champ, contrôles de cohérence, assistant à appel d'outils.</li>
+        <li><b>Sécurité et RGPD</b> : rotation des sessions, documents chiffrés en AES-256-GCM, Gmail OAuth en lecture seule, export et suppression.</li>
+        <li><b>Mise en ligne</b> : Vercel, Render et Supabase ; plus de 70 tests automatisés (Jest, Supertest, Vitest).</li>
+      </ul>
+    </div>
+
+    <div class="item">
       <div class="row"><span class="org">UNIRA · SaaS de productivité web et mobile · <a href="https://unira-steel.vercel.app">unira-steel.vercel.app</a></span><span class="stack">2026 · En développement</span></div>
       <p class="intro"><b>But :</b> réunir e-mails, messages, agenda, documents et tickets, avec un assistant qui cite ses sources.</p>
       <ul>
@@ -206,13 +217,9 @@
       <p class="intro"><b>But :</b> relier des particuliers qui envoient un colis et des livreurs, avec suivi, discussion et paiement dans la même app.</p>
       <ul>
         <li><b>API REST</b> Node.js / Express et MongoDB Atlas (sept modèles Mongoose), authentification JWT et bcrypt.</li>
-        <li><b>Données</b> : utilisateurs, colis, livraisons, traces GPS, paiements, avis et messages.</li>
-        <li><b>Parcours complet</b> : publication du colis en cinq étapes, photo à la prise en charge, remise contre un code, avis noté.</li>
-        <li><b>Temps réel</b> Socket.io : position du livreur et chat ; carte Leaflet / OpenStreetMap, traces GPX, notifications push et SMS.</li>
+        <li><b>Temps réel</b> Socket.io : position du livreur et chat ; carte Leaflet / OpenStreetMap, notifications push et SMS.</li>
         <li><b>Paiement</b> Stripe Connect : tarif au kilomètre calculé avec OpenRouteService, 80 % reversés au livreur.</li>
-        <li><b>Dashboard admin</b> React / Recharts : livraisons, revenus, utilisateurs, avis et messages.</li>
-        <li><b>Mise en ligne</b> : backend sur Railway, app Expo publiée avec EAS Build et mises à jour à distance (OTA).</li>
-        <li><b>Outils</b> : Node.js, Express, MongoDB, React, Expo (React Native), Socket.io, Stripe Connect.</li>
+        <li><b>Dashboard admin</b> React / Recharts ; backend sur Railway, app Expo publiée avec EAS Build et mises à jour OTA.</li>
       </ul>
     </div>
 
@@ -222,10 +229,8 @@
       <ul>
         <li><b>Préparation</b> : nettoyage et jointure de cinq tables (commandes, clients, produits, paiements, retours), Pandas et NumPy.</li>
         <li><b>Analyses SQL</b> : évolution du CA, top produits, répartition régionale, panier moyen, retours, promotions.</li>
-        <li><b>Modèles</b> : segmentation client et prévision par régression.</li>
-        <li><b>API FastAPI</b> : CA mensuel, top produits et alertes d'anomalies, sans export manuel.</li>
+        <li><b>Modèles et API</b> : segmentation client, prévision par régression ; API FastAPI (CA mensuel, top produits, alertes d'anomalies).</li>
         <li><b>Dashboard Power BI</b> filtrable par période, catégorie et région, avec une synthèse de recommandations.</li>
-        <li><b>Langages et outils</b> : Python, SQL ; Pandas, NumPy, FastAPI, Power BI.</li>
       </ul>
     </div>
 
