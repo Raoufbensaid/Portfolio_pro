@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <title>CV · Abderraouf Bensaid</title>
+  <title>CV · Abderraouf Bensaid · Développeur Full-Stack Data &amp; IA</title>
   <!--
-    Source du CV. Pour régénérer le PDF (Windows, depuis le dossier Portfolio_pro) :
+    Source du CV (orienté data et IA, comme la section #competences de l'accueil). Pour régénérer le PDF (Windows, depuis le dossier Portfolio_pro) :
     "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="public\CV_BENSAID.pdf" "cv\cv.html"
     Le CV tient sur deux pages A4 pleines (parcours, puis projets) : vérifier après chaque modification.
   -->
@@ -98,8 +98,8 @@
 
     <header class="head">
       <h1 class="name">Abderraouf BENSAID</h1>
-      <p class="title">Développeur Full-Stack &amp; Data</p>
-      <p class="tagline">Ouvert aux opportunités CDI</p>
+      <p class="title">Développeur Full-Stack Data &amp; IA</p>
+      <p class="tagline">IA générative et agentique · API sécurisées · Bac+5 · Ouvert aux opportunités CDI</p>
       <p class="contact">
         <span>+33 6 56 68 50 80</span><span><a href="mailto:bensaid.raouf00@gmail.com">bensaid.raouf00@gmail.com</a></span><span>Paris</span><span>Permis B</span>
       </p>
@@ -110,8 +110,9 @@
     <div class="photo"><img src="photo-cv.png" alt="Photo d'Abderraouf Bensaid" /></div>
 
     <p class="summary">
-      Développeur full-stack orienté data, je conçois des applications web et mobiles de bout en bout
-      et je rends leurs données exploitables. À l'aise en Python, SQL, TypeScript et Node.js, en équipe agile.
+      Développeur full-stack orienté data et IA, je conçois des applications web et mobiles de bout en bout,
+      de l'interface à la mise en production. J'intègre l'IA générative et agentique avec des garde-fous :
+      agents reliés aux outils métier par MCP, assistants à outils typés ou à sources vérifiées. Sécurité, tests et CI/CD dès le départ.
     </p>
 
     <h2>Expérience professionnelle</h2>
@@ -120,7 +121,7 @@
       <div class="row"><span class="org">Flying For You</span><span class="place">Puteaux (92)</span></div>
       <div class="row"><span class="role">Développeur Full-Stack &amp; Data · CDI</span><span class="date">Sept. 2026 à aujourd'hui</span></div>
       <ul>
-        <li><b>Automatisation des processus métier</b> : agents, MCP et scripts Python et Node.js.</li>
+        <li><b>IA agentique</b> : agents et skills dédiés à chaque tâche, reliés aux outils de l'entreprise par <b>MCP</b>, et scripts <b>Python et Node.js</b> qui enchaînent les étapes.</li>
         <li>Relation client : traitement des e-mails et réponses clients, avis clients et devis.</li>
         <li>Opérations internes : briefs de mission, rapports de campagne, candidatures, contenus SEO et contrôle de la facturation.</li>
       </ul>
@@ -143,12 +144,13 @@
 
     <h2>Compétences</h2>
     <dl class="skills">
-      <dt>Langages</dt><dd>Python · SQL · TypeScript · JavaScript · Java · C#</dd>
-      <dt>Web &amp; mobile</dt><dd>React · Next.js · Angular · Vue.js · Node.js / Express · FastAPI · Django · Expo (React Native) · API REST · WebSocket</dd>
-      <dt>Data</dt><dd>Pandas · NumPy · PostgreSQL · MongoDB · modélisation de données · Power BI · Tableau · Excel</dd>
-      <dt>Automatisation</dt><dd>agents et skills · MCP · automatisation de processus métier</dd>
-      <dt>Cloud &amp; DevOps</dt><dd>AWS · Google Cloud · Docker · CI/CD GitHub Actions · Git · Railway · EAS Build · Supabase · Cloudflare</dd>
-      <dt>Méthodes</dt><dd>Agile / Scrum · documentation technique · reporting et datavisualisation</dd>
+      <dt>IA générative</dt><dd>agents et skills · MCP · assistants à appel d'outils typés · réponses avec citations vérifiées · OCR et extraction structurée · LLaMA 3.3 via Groq</dd>
+      <dt>Front-end</dt><dd>React · Next.js · Angular · Vue.js · Expo (React Native) · monorepo à paquets partagés · design system</dd>
+      <dt>Back-end &amp; API</dt><dd>Node.js / Express · NestJS · FastAPI · Django · API REST · WebSocket · files de tâches BullMQ / Redis</dd>
+      <dt>Data</dt><dd>Python · SQL · Pandas · NumPy · PostgreSQL · MongoDB · Prisma · Power BI</dd>
+      <dt>Sécurité</dt><dd>OAuth · JWT · rotation des sessions · chiffrement AES-256-GCM · Row Level Security · RGPD</dd>
+      <dt>DevOps</dt><dd>Docker · CI/CD GitHub Actions · Git · AWS · Google Cloud · Vercel · Render · Railway · Supabase</dd>
+      <dt>Méthodes</dt><dd>Agile / Scrum · tests automatisés (Jest, Vitest, Supertest) · documentation technique</dd>
     </dl>
 
     <h2>Formation</h2>
@@ -165,50 +167,45 @@
     </div>
 
     <h2>Langues et centres d'intérêt</h2>
-    <p class="foot-line"><b>Langues :</b> français, arabe et kabyle (C2) · anglais (B2)</p>
+    <p class="foot-line"><b>Langues :</b> français, anglais, arabe et kabyle</p>
     <p class="foot-line"><b>Centres d'intérêt :</b> judo, course à pied, échecs, podcasts tech</p>
 
   </div>
   <div class="page page-2">
 
-    <h2>Projets</h2>
+    <h2>Projets IA, data et full-stack</h2>
+
+    <div class="item">
+      <div class="row"><span class="org">INORA · Factures lues par IA, web et mobile · <a href="https://inora-factures.vercel.app">inora-factures.vercel.app</a></span><span class="stack">2026 · Projet personnel</span></div>
+      <p class="intro"><b>But :</b> centraliser, lire par IA et analyser les factures d'un foyer ; produit, design system, front, API, pipeline IA et déploiement, en solo.</p>
+      <ul>
+        <li><b>Pipeline d'IA générative</b> : texte du PDF ou OCR sur photo, extraction structurée avec une confiance par champ, contrôle HT + TVA = TTC, détection des doublons ; un champ illisible reste vide, l'utilisateur valide.</li>
+        <li><b>Assistant agentique sûr</b> : il répond aux questions en appelant uniquement des outils typés en lecture seule.</li>
+        <li><b>Architecture</b> : monorepo Turborepo, 4 applications (web Next.js 15, mobile Expo, API NestJS, worker BullMQ / Redis), 8 paquets partagés, 25 modèles Prisma sur PostgreSQL.</li>
+        <li><b>Sécurité et RGPD</b> : jeton d'accès de 15 minutes, rotation des sessions avec détection de réutilisation, documents chiffrés en AES-256-GCM, Gmail OAuth en lecture seule, export et suppression du compte.</li>
+        <li><b>Industrialisation</b> : plus de 70 tests automatisés (Jest, Supertest, Vitest) ; déploiement sur Vercel, Render et Supabase.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="row"><span class="org">UNIRA · SaaS de productivité avec assistant IA · <a href="https://unira-steel.vercel.app">unira-steel.vercel.app</a></span><span class="stack">2026 · En développement</span></div>
+      <p class="intro"><b>But :</b> réunir e-mails, messages, agenda, documents et tickets, avec un assistant qui cite ses sources.</p>
+      <ul>
+        <li><b>IA encadrée</b> : l'assistant n'a aucun outil, il ne peut ni envoyer ni modifier ; le serveur vérifie ses citations.</li>
+        <li><b>Socle</b> : web Next.js, mobile Expo, API NestJS, worker BullMQ, PostgreSQL et Redis, 10 paquets partagés ; 13 connecteurs développés.</li>
+        <li><b>Sécurité et qualité</b> : OAuth, jetons chiffrés en AES-256-GCM, rôles et permissions ; 77 tests unitaires et d'API, CI GitHub Actions, aucune violation axe sur 16 pages.</li>
+      </ul>
+    </div>
 
     <div class="item">
       <div class="row"><span class="org">Ra Pilot · 15 applications de gestion, un seul compte · <a href="https://ra-pilot.pages.dev/">ra-pilot.pages.dev</a></span><span class="stack">Projet personnel</span></div>
       <p class="intro"><b>But :</b> réunir budget, devis, équipe, stock et projets derrière une seule connexion, sans double saisie.</p>
       <ul>
         <li><b>Rôle</b> : conception produit et pilotage ; besoins, règles métier, cadre de sécurité, tests, validation des versions.</li>
-        <li><b>Portail</b> : actions rapides, « À traiter », chiffres par app, Analytics comparé à la période précédente, export CSV.</li>
-        <li><b>Argent et clients</b> : Budget (saisie en langage naturel, bilan mensuel, dépenses partagées et remboursements), Devis (lien public, acceptation en ligne), Sign (signature de PDF, preuve et certificat), CRM (contacts, journal, tâches, affaires par étape), Support (délais de réponse, classement automatique, base de connaissances).</li>
-        <li><b>Équipe</b> : Time (pointage, feuilles validées, heures supplémentaires), Planning (publication, échanges de créneaux, prévu / pointé), RH (fiches, contrats, congés, entretiens, formations), Expense (lecture des tickets, plafonds, validation, remboursement, export comptable).</li>
-        <li><b>Opérations</b> : Stock (coût moyen pondéré, alertes, inventaires, codes-barres), Achats (demandes, offres, commandes, factures rapprochées), Docs (versions, conservation, liens de partage), Project (Kanban, Gantt, dépendances, temps et budget), Flow (18 déclencheurs, conditions, validations).</li>
-        <li><b>Architecture</b> : monorepo pnpm / Turborepo, paquets partagés, un schéma PostgreSQL par app.</li>
-        <li><b>Liens entre les apps</b> : un congé accepté devient une absence, une commande reçue entre en stock, une affaire gagnée peut devenir un projet ; échanges par fonctions passerelles, jamais en accès direct.</li>
-        <li><b>Problème résolu</b> : l'hébergement gratuit limitait le site à 100 règles de redirection, il en fallait 170 ; chaque page est devenue un vrai fichier, et il n'en restait que 36.</li>
+        <li><b>Architecture modulaire</b> : monorepo pnpm / Turborepo, paquets partagés, un schéma PostgreSQL par app ; les apps échangent par fonctions passerelles, jamais en accès direct.</li>
         <li><b>Sécurité</b> : Row Level Security sur les 100 tables, écritures contrôlées, liens publics par jeton.</li>
-        <li><b>Qualité</b> : 475 tests unitaires, 28 fichiers de tests SQL, migrations répétées, CI/CD GitHub Actions ; 0 € de budget.</li>
-        <li><b>Langages et outils</b> : TypeScript, SQL, PL/pgSQL, JavaScript ; React Native, Expo, Supabase, Cloudflare Pages, Vitest.</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="row"><span class="org">INORA · Gestion intelligente des factures, web et mobile · <a href="https://inora-factures.vercel.app">inora-factures.vercel.app</a></span><span class="stack">2026 · Projet personnel</span></div>
-      <p class="intro"><b>But :</b> centraliser, lire par IA et analyser les factures d'un foyer ; conception et développement full-stack, en solo.</p>
-      <ul>
-        <li><b>Socle</b> : monorepo TypeScript (Turborepo) ; Next.js 15, React Native / Expo, NestJS, Prisma / PostgreSQL, BullMQ / Redis.</li>
-        <li><b>Pipeline IA</b> : OCR, extraction structurée avec confiance par champ, contrôles de cohérence, assistant à appel d'outils.</li>
-        <li><b>Sécurité et RGPD</b> : rotation des sessions, documents chiffrés en AES-256-GCM, Gmail OAuth en lecture seule, export et suppression.</li>
-        <li><b>Mise en ligne</b> : Vercel, Render et Supabase ; plus de 70 tests automatisés (Jest, Supertest, Vitest).</li>
-      </ul>
-    </div>
-
-    <div class="item">
-      <div class="row"><span class="org">UNIRA · SaaS de productivité web et mobile · <a href="https://unira-steel.vercel.app">unira-steel.vercel.app</a></span><span class="stack">2026 · En développement</span></div>
-      <p class="intro"><b>But :</b> réunir e-mails, messages, agenda, documents et tickets, avec un assistant qui cite ses sources.</p>
-      <ul>
-        <li><b>Rôle</b> : conception du produit, identité de marque et pilotage du développement.</li>
-        <li><b>Socle</b> : Next.js, NestJS, Expo, PostgreSQL, Redis ; 13 connecteurs développés, Gmail et la lecture de Google Calendar essayés avec un vrai compte.</li>
-        <li><b>Sécurité et qualité</b> : OAuth, chiffrement AES-256-GCM, rôles et permissions ; 77 tests unitaires et d'API, CI GitHub Actions.</li>
+        <li><b>Traitement local</b> : achats saisis en langage naturel (analyseur à règles, 189 tests), tickets lus par OCR Tesseract sur l'appareil.</li>
+        <li><b>Qualité</b> : 475 tests unitaires, 28 fichiers de tests SQL, migrations répétées, CI/CD GitHub Actions.</li>
       </ul>
     </div>
 
@@ -216,10 +213,8 @@
       <div class="row"><span class="org">DeliverConnect · Marketplace de livraison web et mobile · <a href="https://deliver-connect.vercel.app">deliver-connect.vercel.app</a></span><span class="stack">Janv. à mai 2026</span></div>
       <p class="intro"><b>But :</b> relier des particuliers qui envoient un colis et des livreurs, avec suivi, discussion et paiement dans la même app.</p>
       <ul>
-        <li><b>API REST</b> Node.js / Express et MongoDB Atlas (sept modèles Mongoose), authentification JWT et bcrypt.</li>
-        <li><b>Temps réel</b> Socket.io : position du livreur et chat ; carte Leaflet / OpenStreetMap, notifications push et SMS.</li>
-        <li><b>Paiement</b> Stripe Connect : tarif au kilomètre calculé avec OpenRouteService, 80 % reversés au livreur.</li>
-        <li><b>Dashboard admin</b> React / Recharts ; backend sur Railway, app Expo publiée avec EAS Build et mises à jour OTA.</li>
+        <li><b>API REST</b> Node.js / Express, MongoDB Atlas, JWT et bcrypt ; temps réel Socket.io (position du livreur, chat).</li>
+        <li><b>Chatbot IA</b> intégré à l'app (LLaMA 3.3 via Groq) ; paiement Stripe Connect ; dashboard admin React / Recharts.</li>
       </ul>
     </div>
 
@@ -227,10 +222,8 @@
       <div class="row"><span class="org">Analyse des ventes e-commerce · Data</span><span class="stack">Janv. à juin 2026</span></div>
       <p class="intro"><b>But :</b> comprendre ce qui fait varier le chiffre d'affaires d'une boutique en ligne, dans un dashboard qui se met à jour seul.</p>
       <ul>
-        <li><b>Préparation</b> : nettoyage et jointure de cinq tables (commandes, clients, produits, paiements, retours), Pandas et NumPy.</li>
-        <li><b>Analyses SQL</b> : évolution du CA, top produits, répartition régionale, panier moyen, retours, promotions.</li>
-        <li><b>Modèles et API</b> : segmentation client, prévision par régression ; API FastAPI (CA mensuel, top produits, alertes d'anomalies).</li>
-        <li><b>Dashboard Power BI</b> filtrable par période, catégorie et région, avec une synthèse de recommandations.</li>
+        <li>Nettoyage et jointure de cinq tables (Pandas), analyses SQL, segmentation client et prévision par régression.</li>
+        <li><b>API FastAPI</b> (CA mensuel, top produits, alertes d'anomalies) et dashboard Power BI.</li>
       </ul>
     </div>
 

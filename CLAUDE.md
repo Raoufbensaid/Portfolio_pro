@@ -17,4 +17,5 @@ Lis `DESIGN.md` : c'est la charte graphique (couleurs, typographie, touches, mou
 
 - Ouverture : `#intro`, trois écrans calés au défilement dans `src/main.js` (plans 0, 0.4, 1) ; scène 3D dans `src/iso/scene.js`.
 - Étude de cas Ra Pilot : `ra-pilot/index.html` + `src/ra-pilot.css` (deuxième entrée de `vite.config.js`) ; le panneau de l'accueil en donne le résumé.
-- CV : source `cv/cv.html`, PDF `public/CV_BENSAID.pdf` (deux pages A4 pleines : parcours, puis projets), généré avec Edge en mode headless (commande en tête de `cv/cv.html`).
+- Section Data et IA : `#competences` dans `index.html`, entre les réalisations et le parcours ; huit touches mènent aux compétences (`#sk-…`), chacune prouvée par des projets réels.
+- CV : source `cv/cv.html` (orienté data et IA), PDF `public/CV_BENSAID.pdf` (deux pages A4 pleines : parcours, puis projets), généré avec Edge en mode headless (commande en tête de `cv/cv.html`).

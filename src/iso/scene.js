@@ -31,6 +31,12 @@ const AZ = Math.atan2(8, 9); // azimut de la caméra au plan 1 : les étiquettes
 let renderer, scene, camera, world, core, coreGlow, coreLight, gridMat, cursorLight, emberGlow;
 let width = innerWidth, height = innerHeight;
 let target = 0, active = true, raf = 0, simT = 0;
+// Qualité adaptée à la machine : on mesure le rythme réel des images et, s'il est trop lent,
+// on allège par paliers (tampon du verre, puis résolution, puis une image sur deux).
+// Une machine rapide garde la qualité maximale ; une machine modeste garde un défilement fluide.
+const Q = { dpr: 1, max: 1, min: 0.75, rtScale: 1, rt: null, skip: false, odd: false, last: 0, gaps: [], warm: 45 };
+// Le palier trouvé est gardé pour la visite suivante : pas besoin de le chercher à nouveau.
+const SAVED = (() => { try { return JSON.parse(localStorage.getItem('iso-q')) || null; } catch { return null; } })();
 const mods = [], ripples = [], links = [], packets = [];
 let linkMat, rippleIdx = 0;
 const clock = new THREE.Clock();
@@ -196,7 +202,9 @@ function pick() {
 
 function resize() {
   width = innerWidth; height = innerHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 2));
+  Q.max = Math.min(devicePixelRatio, coarse ? 1.5 : 2);
+  Q.dpr = Math.min(Q.dpr, Q.max);
+  renderer.setPixelRatio(Q.dpr);
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
@@ -284,17 +292,39 @@ function update(dt) {
   cursorLight.position.set(tilt.x.x * 6, 4.5 - tilt.y.x * 2, 5 + tilt.y.x * 2);
 }
 
-function loop() {
+// Palier suivant quand la médiane des intervalles dépasse ~48 images/s.
+function govern(now) {
+  if (Q.last) Q.gaps.push(now - Q.last);
+  Q.last = now;
+  if (Q.warm > 0) { Q.warm--; Q.gaps.length = 0; return; }
+  if (Q.gaps.length < 30) return;
+  const g = Q.gaps.sort((x, y) => x - y)[15];
+  Q.gaps.length = 0;
+  if (g < 21) return;
+  // Très lent : on descend de plusieurs paliers d'un coup (le coût suit le nombre de pixels).
+  const f = g > 30 ? Math.sqrt(18 / g) : 0.8;
+  if (Q.rtScale > 0.5) { Q.rtScale = 0.5; if (g > 30 && Q.dpr > Q.min) Q.dpr = Math.max(Q.min, Q.dpr * f); }
+  else if (Q.dpr > Q.min) Q.dpr = Math.max(Q.min, Q.dpr * f);
+  else Q.skip = true;
+  renderer.setPixelRatio(Q.dpr); renderer.setSize(width, height, false);
+  try { localStorage.setItem('iso-q', JSON.stringify({ dpr: Q.dpr, rtScale: Q.rtScale, skip: Q.skip, max: Q.max })); } catch { /* stockage bloqué : sans effet */ }
+  Q.warm = 15;
+}
+
+function loop(now) {
   raf = 0;
   if (!active || document.hidden) return;
   raf = requestAnimationFrame(loop);
-  const dt = Math.min(clock.getDelta(), 1 / 30);
+  // Dernier palier : la scène avance une image sur deux, la page garde toutes les siennes.
+  if (Q.skip && (Q.odd = !Q.odd)) return;
+  if (!Q.skip) govern(now);
+  const dt = Math.min(clock.getDelta(), 1 / 20);
   update(dt);
   renderer.render(scene, camera);
 }
 
 function wake() {
-  if (scene && active && !raf && !document.hidden) { clock.getDelta(); raf = requestAnimationFrame(loop); }
+  if (scene && active && !raf && !document.hidden) { clock.getDelta(); Q.last = 0; raf = requestAnimationFrame(loop); }
 }
 
 export function setProgress(p) { target = Math.min(1, Math.max(0, p)); wake(); }
@@ -310,6 +340,20 @@ export async function start(canvas) {
   // Lire le journal de compilation oblige le navigateur à attendre chaque shader :
   // on le garde en développement seulement.
   renderer.debug.checkShaderErrors = import.meta.env.DEV;
+  Q.dpr = Math.min(devicePixelRatio, coarse ? 1.5 : 2);
+  // Même écran qu'à la dernière visite : on reprend le palier trouvé.
+  if (SAVED && SAVED.max === Q.dpr) Object.assign(Q, { dpr: SAVED.dpr, rtScale: SAVED.rtScale, skip: SAVED.skip });
+  // Le verre lit la scène dans un tampon de la taille de l'écran (three.js 0.169 n'offre pas
+  // encore transmissionResolutionScale) : on repère ce tampon pour pouvoir le réduire.
+  const setRT = renderer.setRenderTarget.bind(renderer);
+  renderer.setRenderTarget = (t, ...rest) => {
+    if (t && !Q.rt && t.samples === 4 && t.texture.generateMipmaps) {
+      Q.rt = t;
+      const size = t.setSize.bind(t);
+      t.setSize = (w, h, d) => size(Math.max(1, Math.round(w * Q.rtScale)), Math.max(1, Math.round(h * Q.rtScale)), d);
+    }
+    return setRT(t, ...rest);
+  };
 
   await document.fonts.load('500 104px "Space Grotesk"').catch(() => {});
   build();
@@ -337,4 +381,5 @@ export async function start(canvas) {
   wake();
   // Vérification : avance la scène de n images d'un coup (outils de test, sans effet sinon).
   window.__iso = { setProgress, settle(n = 120, p) { if (p != null) target = p; intro.v = 1; for (let i = 0; i < n; i++) update(1 / 60); renderer.render(scene, camera); } };
+  if (import.meta.env.DEV) Object.assign(window.__iso, { renderer, scene, Q });
 }
